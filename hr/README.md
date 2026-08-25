@@ -1,10 +1,11 @@
-# Foundry HR — industrial HR services site
+# Foundry IR — industrial relations practice site
 
-A static marketing site for an HR services firm serving industrial corporates
-(manufacturing, logistics, marine, construction, process, food production).
-Vanilla HTML/CSS/JS — no build step, no dependencies, no backend.
+A static marketing site for an industrial relations practice serving corporate
+employers in **Singapore and Malaysia** — union recognition, collective agreements,
+grievance and dispute resolution, domestic inquiries, dismissal claims and
+restructuring. Vanilla HTML/CSS/JS — no build step, no dependencies, no backend.
 
-![Foundry HR homepage](screenshots/home.png)
+![Foundry IR homepage](screenshots/home.png)
 
 ## Running
 
@@ -16,10 +17,10 @@ Google Fonts.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Page structure: hero, expertise, services, method, outcomes, diagnostic, calculator, contact |
+| `index.html` | Page structure: hero, practice, services, method, outcomes, Malaysia, diagnostic, calculator, contact |
 | `styles.css` | Design tokens + all styling. Graphite/steel palette with safety-amber accent |
 | `app.js` | Single IIFE — renders every section from `window.HR`, plus the three interactive tools |
-| `data/practice.js` | All copy and figures: `window.HR` (proof, sectors, services, phases, cases, diagnostic, credentials, testimonials) |
+| `data/practice.js` | All copy and figures: `window.HR` (proof, sectors, services, phases, cases, malaysia, diagnostic, credentials, testimonials) |
 
 `data/practice.js` must load **before** `app.js`.
 
@@ -33,28 +34,53 @@ not verified fact. Specifically:
 - `HR.services[].outcomes` — the metric pairs on each service card
 - `HR.cases` — all four case studies, including results and quotes
 - `HR.testimonials` — all three quotes
-- `HR.credentials` — coverage, languages, commercial model
+- `HR.credentials` — coverage, frameworks, commercial model
+- `HR.malaysia` — **the entire Malaysia capacity section**: headcount, the Kuala
+  Lumpur office and its opening year, the inquiry-chairperson panel, response-time
+  commitments and corridor coverage. These are capacity claims a client will rely
+  on; do not publish them until the team and the office actually exist as described
 
 Publishing those as-is would present invented results as a track record. Edit
 `data/practice.js` first; nothing else needs to change, since the whole page
 renders from that file. The footer carries a visible placeholder notice
 (`.footer-note` in `index.html`) — remove it once the content is real.
 
+## Malaysia
+
+Malaysia is a first-class part of the positioning, not a footnote: it has its own
+nav item and its own section (`#malaysia`), rendered entirely from `HR.malaysia`.
+The section covers resident headcount and the Kuala Lumpur office, industrial
+corridors served (Klang Valley, Penang/Kulim, Johor/Iskandar, Melaka/N. Sembilan,
+Pahang east coast, Sarawak/Sabah), the statutory frameworks the practice works in
+daily, service commitments (languages, bilingual documentation, escalation), and a
+cross-border note on running Singapore and Malaysian matters under one engagement.
+
+Malaysian context also runs through the rest of the page — two of the four case
+studies are Malaysian, services reference JPP conciliation and the Industrial
+Court alongside their Singapore equivalents, and the contact form asks which
+jurisdiction the operation sits in.
+
 ## Engagement and outcome focus
 
-Three things on the page exist to make the "engagement and outcome" positioning
-concrete rather than asserted:
+Three things on the page exist to make the positioning concrete rather than
+asserted:
 
-1. **Cost-of-attrition calculator** (`#calculator`) — headcount, attrition rate,
-   salary, replacement-cost factor and a target rate produce an annual cost and
-   the savings from hitting the target. Runs entirely client-side; nothing is sent
-   anywhere.
-2. **People-system diagnostic** (`#diagnostic`) — eight questions scored 0–3,
-   banded into Exposed / Reactive / Managed / Leading, each band recommending
-   specific services by `id`. Bands and scoring live in `HR.diagnostic`.
-3. **Outcome-linked commercial model** (`#method`) — the pledge block states that
-   15–30% of fees are tied to agreed metrics, and every case study leads with a
-   measured result rather than a description of the work.
+1. **Dismissal claim exposure calculator** (`#calculator`) — monthly salary, years
+   of service, months to award, contributory-conduct deduction and the number of
+   matters produce an indicative Industrial Court band: backwages (capped at 24
+   months for a confirmed employee) plus compensation in lieu of reinstatement at
+   one month per completed year. Runs entirely client-side. The cap constant is
+   `BACKWAGES_CAP_MONTHS` in `app.js`.
+
+   The section carries an explicit disclaimer that this is an indicative planning
+   range on Industrial Court award principles, **not legal advice**, and that
+   Singapore claims run a different route (TADM mediation, then the Employment
+   Claims Tribunal). Keep that disclaimer if you change the calculator.
+2. **IR exposure diagnostic** (`#diagnostic`) — eight questions scored 0–3, banded
+   into Exposed / Reactive / Stable / Partnered, each band recommending specific
+   services by `id`. Bands and scoring live in `HR.diagnostic`.
+3. **Every case study leads with a measured outcome** — what it settled at, days
+   lost, claims withdrawn — rather than a description of the work.
 
 ## Interactive behaviour
 

@@ -23,8 +23,9 @@ Open `index.html` directly in a browser. No build tools or server are required.
 
 ## Other sites in this repository
 
-- `hr/` — **Foundry HR**, a static marketing site for an industrial HR services
-  firm (own HTML/CSS/JS, same no-build constraints). See `hr/README.md`.
+- `hr/` — **Foundry IR**, a static marketing site for an industrial relations
+  practice covering Singapore and Malaysia (own HTML/CSS/JS, same no-build
+  constraints). See `hr/README.md`.
 
 ## Notes
 

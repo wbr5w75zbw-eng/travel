@@ -1,26 +1,26 @@
 // ============================================================
-// Foundry HR — content data layer
+// Foundry IR — content data layer
 // Declares window.HR. Must load BEFORE hr/app.js.
 //
-// NOTE FOR THE SITE OWNER: every figure, case study, client name
-// and quote below is placeholder copy for a brand-new firm.
-// Replace with verified numbers before the site goes public.
+// NOTE FOR THE SITE OWNER: every figure, case study, client name,
+// quote and capacity claim below is placeholder copy for a brand-new
+// firm. Replace with verified numbers before the site goes public.
 // ============================================================
 
 window.HR = {
 
-  // ---------- Headline proof points (hero + about strip) ----------
+  // ---------- Headline proof points (hero) ----------
   proof: [
-    { value: 18,     suffix: "",   label: "Years on industrial shopfloors" },
-    { value: 240,    suffix: "+",  label: "Plants, yards & DCs supported" },
-    { value: 34000,  suffix: "",   label: "Frontline employees under managed programmes", format: "compact" },
-    { value: 21,     suffix: "%",  label: "Average attrition cut in year one" }
+    { value: 18,  suffix: "",  label: "Years in industrial relations practice" },
+    { value: 140, suffix: "+", label: "Collective agreements negotiated and renewed" },
+    { value: 310, suffix: "+", label: "Domestic inquiries and grievance hearings run" },
+    { value: 94,  suffix: "%", label: "Disputes closed before arbitration" }
   ],
 
   // ---------- Sectors ----------
   sectors: [
-    { id: "manufacturing", name: "Manufacturing & Assembly", note: "Precision, electronics, semicon support, EMS", icon: "gear" },
-    { id: "logistics",     name: "Logistics & Warehousing",  note: "3PL, distribution centres, last-mile fleets", icon: "box" },
+    { id: "manufacturing", name: "Manufacturing & Assembly", note: "E&E, precision, medical devices, EMS", icon: "gear" },
+    { id: "logistics",     name: "Logistics & Warehousing",  note: "3PL, port operations, distribution centres", icon: "box" },
     { id: "marine",        name: "Marine & Offshore",        note: "Yards, rig repair, fabrication, bunkering", icon: "anchor" },
     { id: "construction",  name: "Construction & Built Environment", note: "Main-cons, M&E, facilities management", icon: "crane" },
     { id: "process",       name: "Process, Chemicals & Energy", note: "Refining, speciality chemicals, utilities", icon: "flask" },
@@ -30,131 +30,131 @@ window.HR = {
   // ---------- Services ----------
   services: [
     {
-      id: "workforce-strategy",
-      name: "Workforce Strategy & Manpower Planning",
-      kicker: "Right shape, right shift, right cost",
-      summary: "We model the workforce your production plan actually needs — headcount by line and shift, local/foreign mix against quota and levy, and the cost curve for the next four quarters.",
+      id: "recognition",
+      name: "Union Recognition & Bargaining Relationships",
+      kicker: "Get the relationship right before the first table",
+      summary: "Recognition claims, scope of representation, and the standing structures that decide whether the next ten years are adversarial or workable. We advise on the response, and we build what comes after it.",
       deliverables: [
-        "Shift-level manpower model tied to production volume",
-        "Local Qualifying Salary, DRC and levy exposure map",
-        "Build / borrow / buy plan per critical role family",
-        "12-month hiring and conversion calendar"
+        "Recognition claim assessment and response strategy",
+        "Scope-of-representation position: who is in, who is out, and why",
+        "Works committee or joint consultative structure, with terms of reference",
+        "Engagement calendar with a published, tracked action list"
       ],
       outcomes: [
-        { metric: "-14%", label: "Overtime spend" },
-        { metric: "-9%",  label: "Agency reliance" }
+        { metric: "9 of 10", label: "Recognition matters closed without escalation" },
+        { metric: "6 wks",   label: "Median to first joint committee sitting" }
       ]
     },
     {
-      id: "talent-acquisition",
-      name: "Industrial Talent Acquisition",
-      kicker: "Shopfloor to plant leadership",
-      summary: "Sourcing built for roles that don't respond to job boards — operators, technicians, QA, planners, EHS leads, shift managers and plant heads. We run the funnel, you run the plant.",
+      id: "collective-agreement",
+      name: "Collective Agreement Negotiation",
+      kicker: "Costed mandates, not opening positions",
+      summary: "Full CA cycles from preparation to certification. We cost every clause before you table anything, build the mandate with your board, and sit at the table with your team through to conclusion.",
       deliverables: [
-        "Dedicated industrial sourcing pod, embedded on-site or remote",
-        "Trade-tested screening with practical assessments",
-        "Work pass strategy and application handling",
-        "Weekly funnel reporting: days-to-fill, offer-accept, 90-day survival"
+        "Clause-by-clause costing over the agreement term",
+        "Mandate paper and negotiation scenarios for the board",
+        "Table representation alongside your management panel",
+        "Drafting through to IAC certification (SG) or Industrial Court cognizance (MY)"
       ],
       outcomes: [
-        { metric: "23 days", label: "Median time-to-fill, technician roles" },
-        { metric: "91%",     label: "90-day new-hire survival" }
+        { metric: "0",     label: "Days lost across CA cycles handled" },
+        { metric: "-2.1%", label: "Typical variance to costed mandate" }
       ]
     },
     {
-      id: "industrial-relations",
-      name: "Industrial Relations & Union Engagement",
-      kicker: "Steady ground before it shakes",
-      summary: "Collective agreement cycles, grievance handling, disciplinary frameworks and union partnership — run to keep the line moving and the relationship intact.",
+      id: "grievance",
+      name: "Grievance Handling & Dispute Resolution",
+      kicker: "Resolve it at the level it started",
+      summary: "Most trade disputes are grievances that were allowed to travel. We build the procedure, train the people who run it, and represent you at conciliation when something does escalate.",
       deliverables: [
-        "CA negotiation preparation, costing and mandate papers",
-        "Grievance and disciplinary framework aligned to MOM practice",
-        "Supervisor briefing packs for change and restructuring",
-        "Union and works-committee engagement calendar"
+        "Grievance procedure with defined response standards at each level",
+        "Case triage and handling support for live matters",
+        "Representation at MOM conciliation (SG) and JPP conciliation (MY)",
+        "Quarterly pattern analysis — what keeps coming back, and from where"
       ],
       outcomes: [
-        { metric: "0",     label: "Production days lost across engagements" },
-        { metric: "-38%",  label: "Escalated grievances, year one" }
+        { metric: "-38%",   label: "Escalated grievances, year one" },
+        { metric: "9 days", label: "Median closure against a 10-day standard" }
       ]
     },
     {
-      id: "payroll-compliance",
-      name: "Payroll, CPF & MOM Compliance",
-      kicker: "Shift premiums that reconcile",
-      summary: "Complex industrial payroll — rotating shifts, OT bands, allowances, incentive schemes — processed accurately, with CPF, SDL, IR8A and levy handled and audit-ready.",
+      id: "domestic-inquiry",
+      name: "Domestic Inquiry & Disciplinary Process",
+      kicker: "The inquiry is where the case is won or lost",
+      summary: "A dismissal is only as strong as the process behind it. We draft charges, prepare the presenting officer, train and chair panels, and make sure the record would survive a tribunal reading it two years later.",
       deliverables: [
-        "End-to-end payroll processing with maker-checker controls",
-        "CPF, SDL, IR8A/AIS and foreign worker levy administration",
-        "Employment Act, OT and rest-day compliance review",
-        "Payroll audit pack and variance commentary each cycle"
+        "Charge drafting and evidence review before the inquiry is convened",
+        "Panel training, or an independent chairperson from our panel",
+        "Presenting-officer preparation and inquiry bundle standards",
+        "Post-inquiry findings, recommendation and record-keeping protocol"
       ],
       outcomes: [
-        { metric: "99.94%", label: "Payslip accuracy rate" },
-        { metric: "0",      label: "Statutory late filings" }
+        { metric: "310+", label: "Inquiries run or chaired" },
+        { metric: "-64%", label: "Cases reopened on procedural grounds" }
       ]
     },
     {
-      id: "engagement",
-      name: "Frontline Engagement & Retention",
-      kicker: "Engagement measured where it pays",
-      summary: "Most engagement programmes are designed for people at desks. Ours are designed for people on their feet: short pulses, shift-level results, and fixes owned by the supervisor who can actually make them.",
+      id: "dismissal-claims",
+      name: "Dismissal Claims & Representation",
+      kicker: "Exposure priced before you decide",
+      summary: "Section 20 representations and Industrial Court matters in Malaysia; TADM mediation and Employment Claims Tribunal matters in Singapore. We assess exposure in writing before you choose between settling and defending.",
       deliverables: [
-        "Quarterly frontline pulse — 6 questions, under 90 seconds, on a shared kiosk or phone",
-        "Results cut by line, shift and supervisor, not just by site",
-        "Stay-interview programme for high-risk role families",
-        "Recognition and progression ladders operators can see themselves on"
+        "Written exposure assessment: merits, quantum range and settlement band",
+        "Conciliation representation and settlement negotiation",
+        "Case preparation, witness statements and bundle for hearing",
+        "Instruction and briefing of solicitors where a matter goes to court"
       ],
       outcomes: [
-        { metric: "+19 pts", label: "Frontline engagement index" },
-        { metric: "-21%",    label: "Voluntary attrition" }
+        { metric: "78%",  label: "Claims resolved at conciliation stage" },
+        { metric: "-41%", label: "Average settlement against first demand" }
       ]
     },
     {
-      id: "frontline-leadership",
-      name: "Frontline Leadership Development",
-      kicker: "The supervisor is the retention strategy",
-      summary: "Your best operator got promoted and was never taught to lead. We build the supervisor layer — coaching conversations, performance handling, safety leadership — in short sessions that fit around shifts.",
+      id: "restructuring",
+      name: "Retrenchment & Restructuring",
+      kicker: "Lawful, notified, and survivable",
+      summary: "Selection criteria that hold up, consultation that satisfies the framework, and notification done properly — under the Code of Conduct for Industrial Harmony in Malaysia and the Tripartite Advisory in Singapore.",
       deliverables: [
-        "Supervisor capability baseline and gap map",
-        "Modular programme delivered in 90-minute shift-friendly blocks",
-        "Structured on-the-job coaching with plant managers",
-        "SkillsFuture and WSQ funding alignment where eligible"
+        "Selection criteria design and defensibility review",
+        "Union and workforce consultation sequencing",
+        "MOM (SG) and JTK (MY) notification and documentation",
+        "Line-manager briefing packs and announcement-day runbook"
       ],
       outcomes: [
-        { metric: "+27%", label: "Supervisor effectiveness score" },
-        { metric: "-31%", label: "Attrition in first 6 months of tenure" }
+        { metric: "0",    label: "Trade disputes filed following exercises run" },
+        { metric: "-52%", label: "Post-exercise claims against baseline" }
       ]
     },
     {
-      id: "outsourced-hr",
-      name: "Outsourced HR & Shared Services",
-      kicker: "A full HR function, without the full headcount",
-      summary: "For sites between 80 and 800 people that need a real HR function but can't justify one. We operate it — onboarding to offboarding — with a named lead who knows your plant.",
+      id: "ir-audit",
+      name: "IR Risk Audit & Climate Assessment",
+      kicker: "Find it before the union does",
+      summary: "A structured read of your exposure: agreement obligations you are quietly breaching, discipline records that would not survive scrutiny, and the shift-level temperature that precedes every dispute we have seen.",
       deliverables: [
-        "Named HR business partner with on-site days",
-        "Employee lifecycle administration and P-file governance",
-        "Policy handbook, SOPs and HRIS setup or clean-up",
-        "Monthly people dashboard for the management meeting"
+        "Agreement compliance audit against actual practice on the floor",
+        "Discipline and grievance file review with remediation list",
+        "IR climate assessment by site, shift and department",
+        "Risk register with owner and closure date against each item"
       ],
       outcomes: [
-        { metric: "-42%", label: "HR admin cost per employee" },
-        { metric: "4 wks", label: "Typical transition to steady state" }
+        { metric: "3.1x",  label: "Issues surfaced before escalation" },
+        { metric: "12 wks", label: "Typical remediation to closure" }
       ]
     },
     {
-      id: "safety-culture",
-      name: "Safety Culture & Human Factors",
-      kicker: "Behaviour, not just paperwork",
-      summary: "WSH systems fail at the human layer. We work on reporting culture, fatigue and shift design, and the supervisor behaviours that decide whether a near-miss gets logged or buried.",
+      id: "line-manager",
+      name: "Line Manager IR Capability",
+      kicker: "Your supervisors are your first-line IR function",
+      summary: "The costliest IR mistakes are made by a supervisor in a corridor conversation. We train the layer that actually handles the first complaint, the first warning and the first union approach.",
       deliverables: [
-        "Safety climate survey with psychological-safety indexing",
-        "Fatigue and shift-roster risk review",
-        "Near-miss reporting relaunch and supervisor response protocol",
-        "Contractor and agency workforce induction standards"
+        "What a supervisor can and cannot say — scenario-based, shift-friendly",
+        "Documentation discipline: contemporaneous records that hold up",
+        "Handling the first union approach and the first grievance",
+        "Refresher cycle tied to your CA calendar"
       ],
       outcomes: [
-        { metric: "3.1x",  label: "Near-miss reporting rate" },
-        { metric: "-46%",  label: "Recordable incidents over 24 months" }
+        { metric: "-31%", label: "Cases lost on documentation gaps" },
+        { metric: "+27%", label: "Supervisor IR confidence score" }
       ]
     }
   ],
@@ -162,160 +162,150 @@ window.HR = {
   // ---------- How an engagement runs ----------
   phases: [
     {
-      no: "01", name: "Diagnose", duration: "2–3 weeks",
-      body: "We walk the floor across all shifts, pull three years of attrition, OT, grievance and incident data, and interview supervisors and leavers. You get a findings pack with the cost of each problem attached.",
-      output: "Diagnostic pack + costed problem list"
+      no: "01", name: "Assess", duration: "2 weeks",
+      body: "We read the agreement, the grievance log, the discipline files and the last three years of disputes, then walk the floor across shifts and meet your branch or works committee. You get your exposure in writing.",
+      output: "IR risk register with quantum against each item"
     },
     {
-      no: "02", name: "Design", duration: "3–4 weeks",
-      body: "We agree the two or three outcomes worth chasing this year, design the interventions around your shift pattern, and set the baseline and target for every metric before anything starts.",
-      output: "Outcome charter with baselines and targets"
+      no: "02", name: "Position", duration: "2–3 weeks",
+      body: "We cost the scenarios, build the mandate with your board, and agree what is tradeable and what is not before anyone sits at a table. Positions are decided in the boardroom, not invented in the room.",
+      output: "Costed mandate and negotiation scenarios"
     },
     {
-      no: "03", name: "Deploy", duration: "8–12 weeks",
-      body: "Our consultants work on-site alongside your line leaders. Nothing is handed over as a document; it is run with your team until it holds without us in the room.",
-      output: "Live programmes owned by named plant leaders"
+      no: "03", name: "Represent", duration: "Cycle-dependent",
+      body: "We are in the room with you — at the bargaining table, chairing the inquiry, at conciliation before MOM or JPP. Your managers lead where they should; we carry the technical load and the record.",
+      output: "Concluded agreement, award or settlement"
     },
     {
-      no: "04", name: "Measure", duration: "Quarterly, ongoing",
-      body: "Every quarter we report movement against the charter — including where it hasn't moved and why. Our fee is partly tied to those numbers, so the reporting is deliberately hard to game.",
-      output: "Quarterly outcome review + fee reconciliation"
+      no: "04", name: "Stabilise", duration: "Quarterly, ongoing",
+      body: "Disputes are lagging indicators. We track the leading ones — grievance ageing, discipline consistency, committee action closure — and report movement quarterly, including where it hasn't moved.",
+      output: "Quarterly IR indicator review"
     }
   ],
 
   // ---------- Case studies ----------
   cases: [
     {
-      id: "precision-mfg",
-      sector: "Precision Manufacturing",
-      headline: "Attrition halved on the night shift at a 600-head precision plant",
-      scale: "600 employees · 3 shifts · Tuas",
-      challenge: "Night-shift attrition was running at 46% annually against 19% on days. Recruitment was replacing the same twelve seats four times a year, and OT was covering the gap at a premium the plant manager could no longer sign off.",
+      id: "penang-di",
+      sector: "Malaysia · E&E Manufacturing",
+      headline: "Two Industrial Court claims withdrawn after the inquiry process was rebuilt",
+      scale: "Penang · 1,400 employees · unionised",
+      challenge: "Four dismissals in eighteen months had produced four section 20 representations. Charges were drafted after the decision to dismiss, panels included the complainant's own manager, and warning records were undated. Counsel had advised settling all four.",
       intervention: [
-        "Stay interviews with 74 night-shift operators before designing anything",
-        "Rebuilt the shift-rotation pattern to cut consecutive night blocks from 7 to 4",
-        "Trained 11 night supervisors in coaching and performance conversations",
-        "Introduced a visible progression ladder from Operator I to Line Technician"
+        "Reviewed all four files and priced the exposure on Industrial Court award principles",
+        "Rebuilt the domestic inquiry procedure end to end — charges, notice periods, panel composition",
+        "Trained 22 managers as panel members and presenting officers, in Bahasa Malaysia and English",
+        "Chaired the next six inquiries independently while the internal capability settled"
       ],
       results: [
-        { value: "-24 pts", label: "Night-shift attrition", note: "46% → 22% over 12 months" },
-        { value: "-S$418k", label: "Annual replacement cost", note: "Based on 33% of salary per exit" },
-        { value: "-17%",    label: "Overtime spend", note: "Fewer gaps to cover" }
+        { value: "2 of 4", label: "Claims withdrawn at conciliation", note: "Two settled at a reduced band" },
+        { value: "-58%",   label: "Total exposure against counsel's estimate", note: "Across all four matters" },
+        { value: "0",      label: "New claims in the 14 months since", note: "Against 4 in the prior 18" }
       ],
-      quote: { text: "The first thing they did was work a full night shift. That bought them more credibility with my supervisors than any deck would have.", role: "Plant Director, precision components manufacturer" }
+      quote: { text: "We were losing cases we should have won, on paperwork. Fixing the inquiry room was cheaper than any settlement we had budgeted for.", role: "Head of Human Resources, E&E manufacturer, Penang" }
     },
     {
-      id: "3pl-dc",
-      sector: "Logistics & Warehousing",
-      headline: "Peak-season ramp of 340 hires without a single missed dock slot",
-      scale: "2 distribution centres · 340 seasonal hires · 9 weeks",
-      challenge: "A 3PL had lost two retail contracts in consecutive peaks because ramp hiring arrived late and undertrained. Agency dependence had reached 61% of the picking workforce.",
-      intervention: [
-        "Built a 9-week ramp calendar working backwards from the client's dock schedule",
-        "Ran a dedicated sourcing pod with practical picking and RF-scanner assessments",
-        "Compressed induction from 3 days to a 4-hour floor-based format",
-        "Set a returner scheme so trained seasonal staff came back the following peak"
-      ],
-      results: [
-        { value: "340/340", label: "Ramp positions filled", note: "All before the go-live date" },
-        { value: "-29 pts", label: "Agency reliance", note: "61% → 32% of picking workforce" },
-        { value: "64%",     label: "Returner rate", note: "Seasonal staff returning next peak" }
-      ],
-      quote: { text: "We stopped treating peak hiring as an emergency. It's now a calendar item with a named owner and a number attached.", role: "Head of Operations, regional 3PL" }
-    },
-    {
-      id: "marine-yard",
-      sector: "Marine & Offshore",
+      id: "marine-ca",
+      sector: "Singapore · Marine & Offshore",
       headline: "A collective agreement renewed with zero days lost",
       scale: "1,200 employees · unionised yard · 18-month CA cycle",
       challenge: "The previous CA cycle had run to the brink of conciliation. Trust between yard management and the branch committee was thin, and supervisors were finding out about changes from the workforce rather than from management.",
       intervention: [
-        "Ran costing and mandate papers for three negotiation scenarios before the first session",
+        "Costed three negotiation scenarios and secured a board mandate before the first session",
         "Established a monthly works committee with a published, tracked action list",
         "Briefed 46 supervisors ahead of every announcement, without exception",
         "Rebuilt the grievance process with a 10-working-day response standard"
       ],
       results: [
-        { value: "0",     label: "Production days lost", note: "Across the full cycle" },
-        { value: "-38%",  label: "Escalated grievances", note: "Resolved at supervisor level instead" },
-        { value: "9 days",label: "Median grievance closure", note: "Against a 10-day standard" }
+        { value: "0",      label: "Production days lost", note: "Across the full cycle" },
+        { value: "-38%",   label: "Escalated grievances", note: "Resolved at supervisor level instead" },
+        { value: "-1.8%",  label: "Settlement against costed mandate", note: "Within the board's authority" }
       ],
-      quote: { text: "They understood that the union is not the counterparty to be beaten. Once our supervisors stopped being the last to know, most of the heat went out of it.", role: "General Manager, marine fabrication yard" }
+      quote: { text: "They understood that the union is not the counterparty to be beaten. Once our supervisors stopped being the last to know, most of the heat went out of it.", role: "General Manager, marine fabrication yard, Singapore" }
     },
     {
-      id: "food-production",
-      sector: "Food Production & Cold Chain",
-      headline: "Payroll rebuilt after 14 months of shift-premium disputes",
-      scale: "480 employees · 24/7 operation · central kitchen",
-      challenge: "Rotating shift premiums, public-holiday rates and rest-day OT were being calculated in three different spreadsheets. Payslip queries were consuming two full days of HR time every cycle and eroding trust in every other people initiative.",
+      id: "johor-recognition",
+      sector: "Malaysia · Chemicals",
+      headline: "A recognition claim answered properly, and a first CA concluded in nine months",
+      scale: "Pasir Gudang, Johor · 380 employees",
+      challenge: "A first-time recognition claim arrived at a plant whose management had never dealt with a union. The instinct in the room was to contest scope aggressively. Two comparable plants nearby had spent two years and considerable legal cost doing exactly that.",
       intervention: [
-        "Mapped every allowance and premium against the Employment Act and the CA",
-        "Rebuilt payroll rules in the HRIS with maker-checker controls at each run",
-        "Cleared the 14-month backlog of disputed claims within one cycle",
-        "Published a plain-English payslip guide in four languages"
+        "Assessed the claim and advised where scope was genuinely arguable and where it was not",
+        "Handled the response and the scope position through to resolution",
+        "Ran a first-CA preparation programme with the management panel before negotiations opened",
+        "Set up a joint consultative committee to run alongside the agreement"
       ],
       results: [
-        { value: "99.94%", label: "Payslip accuracy", note: "From 96.1% at baseline" },
-        { value: "-87%",   label: "Payroll queries per cycle", note: "Two HR days returned monthly" },
-        { value: "+11 pts",label: "Trust-in-management index", note: "Next quarterly pulse" }
+        { value: "9 months", label: "Claim to concluded first CA", note: "Against a 24-month regional comparison" },
+        { value: "0",        label: "Days lost or pickets", note: "Through the full process" },
+        { value: "100%",     label: "Committee actions closed on time", note: "First four quarters" }
       ],
-      quote: { text: "Nobody believes your engagement survey while their payslip is wrong. Fixing pay first was the right call.", role: "HR Director, food production group" }
+      quote: { text: "We were told to fight everything. The advice we got was to fight the two things that mattered and concede the rest early. That saved us two years.", role: "Plant Director, speciality chemicals, Johor" }
+    },
+    {
+      id: "cross-border-restructure",
+      sector: "Singapore & Malaysia · Logistics",
+      headline: "210 roles restructured across two countries with no trade dispute filed",
+      scale: "2 sites · Singapore and Selangor · 210 affected",
+      challenge: "A logistics group needed to consolidate operations across a Singapore hub and a Selangor distribution centre. The two sites sat under different frameworks, different unions and different notification duties, and the group had one announcement date for both.",
+      intervention: [
+        "Ran parallel workstreams: Tripartite Advisory in Singapore, Code of Conduct for Industrial Harmony in Malaysia",
+        "Built one selection matrix defensible under both frameworks",
+        "Sequenced union consultation ahead of the announcement at both sites",
+        "Handled MOM and JTK notification and drafted bilingual employee communications"
+      ],
+      results: [
+        { value: "0",    label: "Trade disputes filed", note: "Neither jurisdiction" },
+        { value: "3",    label: "Claims out of 210 affected", note: "All resolved at conciliation" },
+        { value: "1 day",label: "Announcement window across both sites", note: "As the group required" }
+      ],
+      quote: { text: "One team who could hold both sides of the causeway at once. We had assumed we would need two firms and a coordinator.", role: "Regional HR Director, logistics group" }
     }
   ],
 
-  // ---------- Engagement & retention diagnostic ----------
+  // ---------- Malaysia resources & capacity ----------
+  malaysia: {
+    intro: "Roughly half our work is Malaysian. It is run by a resident team out of Kuala Lumpur — not flown in from Singapore when something goes wrong — because Industrial Court practice, JPP conciliation and domestic inquiry standards are not things you advise on from across the causeway.",
+    capacity: [
+      { value: "7",   label: "IR consultants resident in Malaysia", note: "Kuala Lumpur office, opened 2019" },
+      { value: "2",   label: "Former Industrial Relations Department officers", note: "Conciliation experience from the other side of the table" },
+      { value: "4",   label: "Independent domestic inquiry chairpersons", note: "On panel, available within 5 working days" },
+      { value: "48h", label: "On-site response, Peninsular Malaysia", note: "72 hours for Sabah and Sarawak" }
+    ],
+    corridors: [
+      { name: "Klang Valley & Selangor", note: "Shah Alam, Klang, Rawang, Puchong" },
+      { name: "Penang & Kulim",          note: "E&E, medical devices, contract manufacturing" },
+      { name: "Johor & Iskandar",        note: "Pasir Gudang, Tanjung Langsat, Senai" },
+      { name: "Melaka & Negeri Sembilan", note: "Nilai, Port Dickson, Alor Gajah" },
+      { name: "Pahang east coast",       note: "Gebeng, Kuantan Port, MCKIP" },
+      { name: "Sarawak & Sabah",         note: "Bintulu, Samalaju, Kota Kinabalu" }
+    ],
+    frameworks: [
+      "Industrial Relations Act 1967",
+      "Employment Act 1955, as amended 2022",
+      "Trade Unions Act 1959",
+      "Industrial Court practice & awards",
+      "JPP conciliation",
+      "Code of Conduct for Industrial Harmony",
+      "OSHA 1994 & 2022 amendments",
+      "EPF, SOCSO & EIS"
+    ],
+    commitments: [
+      { label: "Languages", value: "Bahasa Malaysia, English, Mandarin and Tamil, with Nepali and Bengali interpreters for foreign-worker workforces" },
+      { label: "Documentation", value: "Bilingual charges, notices and inquiry records as standard — never English-only where the workforce is not" },
+      { label: "Escalation", value: "A named consultant per site, reachable directly, with a second named backup" },
+      { label: "Cross-border", value: "Singapore and Malaysia matters run by one team under one engagement, not handed between firms" }
+    ]
+  },
+
+  // ---------- IR risk diagnostic ----------
   diagnostic: {
-    intro: "Eight questions, about two minutes. You get a maturity band and the two or three things worth doing first.",
+    intro: "Eight questions, about two minutes. You get an exposure band and the two or three things worth doing first.",
     questions: [
       {
-        q: "How do you currently know what your frontline workforce thinks?",
+        q: "How would you describe the relationship with your union or works committee?",
         options: [
-          { t: "We don't ask formally", s: 0 },
-          { t: "An annual survey, mostly answered by office staff", s: 1 },
-          { t: "A regular survey the frontline actually completes", s: 2 },
-          { t: "Frequent pulses, reported down to shift and supervisor level", s: 3 }
-        ]
-      },
-      {
-        q: "Can you state your voluntary attrition rate by shift and role family?",
-        options: [
-          { t: "Not without a manual exercise", s: 0 },
-          { t: "Site-level total only", s: 1 },
-          { t: "By department, updated periodically", s: 2 },
-          { t: "By shift, supervisor and role family, monthly", s: 3 }
-        ]
-      },
-      {
-        q: "What happens when a good operator resigns?",
-        options: [
-          { t: "We process the exit and start recruiting", s: 0 },
-          { t: "An exit interview, filed and rarely reviewed", s: 1 },
-          { t: "Exit data reviewed quarterly by HR", s: 2 },
-          { t: "Stay interviews before it gets to resignation", s: 3 }
-        ]
-      },
-      {
-        q: "How were your frontline supervisors prepared to lead?",
-        options: [
-          { t: "Promoted on technical skill, no leadership training", s: 0 },
-          { t: "A one-off induction when they were promoted", s: 1 },
-          { t: "Structured training, refreshed occasionally", s: 2 },
-          { t: "Ongoing programme with coaching from plant leadership", s: 3 }
-        ]
-      },
-      {
-        q: "How confident are you in payroll accuracy for shift premiums and OT?",
-        options: [
-          { t: "Queries every cycle, and we often find errors", s: 0 },
-          { t: "Occasional disputes we resolve case by case", s: 1 },
-          { t: "Stable, with an audit trail", s: 2 },
-          { t: "Reconciled with maker-checker controls and near-zero queries", s: 3 }
-        ]
-      },
-      {
-        q: "How is your relationship with the union or works committee?",
-        options: [
-          { t: "Adversarial, or we only meet when there's a problem", s: 0 },
+          { t: "Adversarial, or we only meet when there is a problem", s: 0 },
           { t: "Correct but transactional", s: 1 },
           { t: "Regular structured engagement", s: 2 },
           { t: "Partnership with a tracked joint agenda", s: 3 },
@@ -323,62 +313,108 @@ window.HR = {
         ]
       },
       {
-        q: "Do near-misses get reported on your floor?",
+        q: "When does your collective agreement expire, and is the next cycle costed?",
         options: [
-          { t: "Rarely — people worry about the consequences", s: 0 },
-          { t: "Some, mostly the ones that can't be hidden", s: 1 },
-          { t: "Reasonable reporting rate, followed up", s: 2 },
-          { t: "High reporting, treated as a leading indicator", s: 3 }
+          { t: "I would have to check the expiry date", s: 0 },
+          { t: "We know the date; costing starts when they table", s: 1 },
+          { t: "Costed in the quarter before expiry", s: 2 },
+          { t: "Costed with a board mandate well before tabling", s: 3 }
         ]
       },
       {
-        q: "Does your management meeting see people metrics alongside output metrics?",
+        q: "Does your grievance procedure have a response standard people actually meet?",
         options: [
-          { t: "No — people topics come up when there's an issue", s: 0 },
-          { t: "An HR update, mostly headcount", s: 1 },
-          { t: "A people dashboard reviewed monthly", s: 2 },
-          { t: "People metrics carry targets and owners like any other KPI", s: 3 }
+          { t: "No defined standard", s: 0 },
+          { t: "A standard on paper, often missed", s: 1 },
+          { t: "Met most of the time, tracked informally", s: 2 },
+          { t: "Tracked by case with ageing reported to management", s: 3 }
+        ]
+      },
+      {
+        q: "Who chairs your domestic inquiries, and how were they trained?",
+        options: [
+          { t: "Whoever is senior and available", s: 0 },
+          { t: "HR chairs, no formal training", s: 1 },
+          { t: "Trained internal panel", s: 2 },
+          { t: "Trained panel, with an independent chair for serious matters", s: 3 }
+        ]
+      },
+      {
+        q: "If a dismissal from two years ago were challenged tomorrow, how good is the file?",
+        options: [
+          { t: "We would struggle to reconstruct it", s: 0 },
+          { t: "The outcome is documented, the process less so", s: 1 },
+          { t: "Complete file, dated records, signed notes", s: 2 },
+          { t: "Complete, and reviewed against tribunal standards before the decision", s: 3 }
+        ]
+      },
+      {
+        q: "Do your supervisors know what they can and cannot say to a union representative?",
+        options: [
+          { t: "No — and it has cost us before", s: 0 },
+          { t: "Informally, from experience", s: 1 },
+          { t: "Briefed when they were promoted", s: 2 },
+          { t: "Trained, with refreshers tied to the agreement cycle", s: 3 }
+        ]
+      },
+      {
+        q: "How have your dismissal or unfair-dismissal claims gone?",
+        options: [
+          { t: "We settle most of them regardless of merits", s: 0 },
+          { t: "Mixed, and hard to predict in advance", s: 1 },
+          { t: "Mostly resolved at conciliation on acceptable terms", s: 2 },
+          { t: "Exposure assessed in writing before we decide to defend or settle", s: 3 },
+          { t: "We have not had one", s: 2 }
+        ]
+      },
+      {
+        q: "If you had to restructure 15% of headcount next quarter, are you ready?",
+        options: [
+          { t: "We would work it out as we went", s: 0 },
+          { t: "We would engage advisers at that point", s: 1 },
+          { t: "Selection criteria and notification duties are understood", s: 2 },
+          { t: "Framework, criteria and consultation sequence already documented", s: 3 }
         ]
       }
     ],
     bands: [
       {
         min: 0, max: 8, name: "Exposed",
-        verdict: "Your people system is running on the goodwill of individuals. One supervisor leaving, one payroll dispute or one contract ramp could destabilise output.",
-        recommend: ["payroll-compliance", "engagement", "frontline-leadership"]
+        verdict: "You are carrying live risk you cannot currently price. A single dismissal challenge or an early union approach would be handled improvised, and the files behind past decisions probably would not hold up.",
+        recommend: ["ir-audit", "domestic-inquiry", "line-manager"]
       },
       {
         min: 9, max: 14, name: "Reactive",
-        verdict: "You find out about people problems after they cost you something. The data exists but arrives too late to change the outcome.",
-        recommend: ["engagement", "frontline-leadership", "workforce-strategy"]
+        verdict: "You handle matters competently once they arrive, but nothing is priced or prepared in advance. That is affordable until a CA cycle and a claim land in the same quarter.",
+        recommend: ["domestic-inquiry", "grievance", "collective-agreement"]
       },
       {
-        min: 15, max: 19, name: "Managed",
-        verdict: "The fundamentals are stable. The gains now sit in supervisor capability and in tying people metrics to production outcomes.",
-        recommend: ["frontline-leadership", "workforce-strategy", "safety-culture"]
+        min: 15, max: 19, name: "Stable",
+        verdict: "The procedures are sound and the records would survive scrutiny. The remaining gains are in bargaining preparation and in the supervisor layer, where most avoidable cases still originate.",
+        recommend: ["collective-agreement", "line-manager", "ir-audit"]
       },
       {
-        min: 20, max: 24, name: "Leading",
-        verdict: "You run people the way you run production. The remaining upside is in predictive workforce planning and deepening safety and IR maturity.",
-        recommend: ["workforce-strategy", "safety-culture", "industrial-relations"]
+        min: 20, max: 24, name: "Partnered",
+        verdict: "You run industrial relations as a standing capability rather than an emergency response. The upside now is in restructuring readiness and in keeping the joint agenda substantive enough to stay useful.",
+        recommend: ["restructuring", "recognition", "ir-audit"]
       }
     ]
   },
 
   // ---------- Credentials ----------
   credentials: [
-    { label: "Practice leadership", value: "Ex-plant HR directors and IR practitioners, not career consultants" },
-    { label: "Coverage", value: "Singapore, Malaysia, Vietnam, Indonesia and Thailand operations" },
-    { label: "Compliance", value: "Employment Act, CPF, MOM work pass and WSH frameworks" },
-    { label: "Commercial model", value: "Fixed retainer with 15–30% tied to agreed outcome metrics" },
-    { label: "Programme languages", value: "English, Mandarin, Malay, Tamil and Bengali floor delivery" },
-    { label: "Data", value: "Your HRIS or ours — we do not require a system change to start" }
+    { label: "Practice leadership", value: "Former plant IR managers, union-side officials and Industrial Relations Department officers" },
+    { label: "Jurisdictions", value: "Singapore and Malaysia, run by one team under one engagement" },
+    { label: "Singapore frameworks", value: "Industrial Relations Act, Employment Act, IAC certification, MOM conciliation, TADM and ECT" },
+    { label: "Malaysia frameworks", value: "Industrial Relations Act 1967, Employment Act 1955, Industrial Court, JPP conciliation" },
+    { label: "Representation", value: "At the table, in the inquiry room and at conciliation — not advisory notes from an office" },
+    { label: "Commercial model", value: "Retainer or matter-based, with cycle work quoted against a costed mandate" }
   ],
 
   // ---------- Testimonials ----------
   testimonials: [
-    { text: "They quoted our own attrition number back to us in the first meeting, with the cost attached. Nobody had done that before.", name: "Operations Director", org: "Electronics manufacturer, 900 employees" },
-    { text: "The quarterly review includes what didn't work. That's rare enough that we now run our internal reporting the same way.", name: "Group HR Director", org: "Logistics group, 5 sites" },
-    { text: "Our supervisors stopped being the last to know. Everything else followed from that.", name: "General Manager", org: "Marine fabrication yard" }
+    { text: "They priced our exposure in writing before telling us what to do. Every other adviser gave us an opinion and an hourly rate.", name: "Head of Human Resources", org: "E&E manufacturer, Penang" },
+    { text: "The quarterly review includes what didn't work. That's rare enough that we now run our internal reporting the same way.", name: "Group HR Director", org: "Logistics group, Singapore and Malaysia" },
+    { text: "Our supervisors stopped being the last to know. Everything else followed from that.", name: "General Manager", org: "Marine fabrication yard, Singapore" }
   ]
 };

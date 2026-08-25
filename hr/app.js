@@ -1,5 +1,5 @@
 // ============================================================
-// Foundry HR — interactivity
+// Foundry IR — interactivity
 // Plain script (no ES modules) so the site runs from file://.
 // Reads window.HR from data/practice.js, which must load first.
 // ============================================================
@@ -16,10 +16,10 @@
   var NUM0 = new Intl.NumberFormat("en-SG", { maximumFractionDigits: 0 });
   var NUM1 = new Intl.NumberFormat("en-SG", { maximumFractionDigits: 1 });
 
-  // Intl renders SGD as a bare "$" in en-SG; industrial buyers here expect "S$".
-  function sgd(n) {
+  // The claim calculator works on Malaysian Industrial Court principles, so RM.
+  function myr(n) {
     var v = Math.round(n);
-    return (v < 0 ? "-" : "") + "S$" + NUM0.format(Math.abs(v));
+    return (v < 0 ? "-" : "") + "RM " + NUM0.format(Math.abs(v));
   }
 
   function esc(s) {
@@ -289,6 +289,52 @@
   }
 
   // ==========================================================
+  // Malaysia resources & capacity
+  // ==========================================================
+  function renderMalaysia() {
+    var my = HR.malaysia;
+    if (!my) return;
+
+    var intro = $("#myIntro");
+    if (intro) intro.textContent = my.intro;
+
+    var cap = $("#myCapacity");
+    if (cap) {
+      cap.innerHTML = my.capacity.map(function (c) {
+        return '<li class="capacity-item reveal">' +
+          '<p class="capacity-value">' + esc(c.value) + '</p>' +
+          '<p class="capacity-label">' + esc(c.label) + '</p>' +
+          '<p class="capacity-note">' + esc(c.note) + '</p>' +
+        '</li>';
+      }).join("");
+    }
+
+    var corr = $("#myCorridors");
+    if (corr) {
+      corr.innerHTML = my.corridors.map(function (c) {
+        return '<li>' +
+          '<span class="corridor-name">' + esc(c.name) + '</span>' +
+          '<span class="corridor-note">' + esc(c.note) + '</span>' +
+        '</li>';
+      }).join("");
+    }
+
+    var com = $("#myCommitments");
+    if (com) {
+      com.innerHTML = my.commitments.map(function (c) {
+        return "<dt>" + esc(c.label) + "</dt><dd>" + esc(c.value) + "</dd>";
+      }).join("");
+    }
+
+    var fw = $("#myFrameworks");
+    if (fw) {
+      fw.innerHTML = my.frameworks.map(function (f) {
+        return "<li>" + esc(f) + "</li>";
+      }).join("");
+    }
+  }
+
+  // ==========================================================
   // Engagement diagnostic
   // ==========================================================
   function renderDiagnostic() {
@@ -417,19 +463,25 @@
   }
 
   // ==========================================================
-  // Cost-of-attrition calculator
+  // Dismissal claim exposure calculator
+  // Malaysian Industrial Court principles: backwages (capped at 24
+  // months for a confirmed employee) plus compensation in lieu of
+  // reinstatement at one month per year of service, less any
+  // contributory-conduct deduction. Indicative planning range only.
   // ==========================================================
+  var BACKWAGES_CAP_MONTHS = 24;
+
   function initCalculator() {
     var form = $("#calcForm");
     var out = $("#calcOut");
     if (!form || !out) return;
 
     var inputs = {
-      headcount: $("#calcHeadcount"),
-      attrition: $("#calcAttrition"),
       salary:    $("#calcSalary"),
-      factor:    $("#calcFactor"),
-      target:    $("#calcTarget")
+      years:     $("#calcYears"),
+      months:    $("#calcMonths"),
+      deduction: $("#calcDeduction"),
+      claims:    $("#calcClaims")
     };
 
     function num(el) {
@@ -438,56 +490,62 @@
     }
 
     function compute() {
-      var headcount = num(inputs.headcount);
-      var attrition = num(inputs.attrition);
       var salary    = num(inputs.salary);
-      var factor    = num(inputs.factor);
-      var target    = num(inputs.target);
+      var years     = num(inputs.years);
+      var months    = num(inputs.months);
+      var deduction = num(inputs.deduction);
+      var claims    = num(inputs.claims);
 
-      var invalid = [headcount, attrition, salary, factor, target].some(function (v) { return isNaN(v) || v < 0; });
+      var invalid = [salary, years, months, deduction, claims].some(function (v) { return isNaN(v) || v < 0; });
       if (invalid) {
-        out.innerHTML = '<p class="calc-headline">Annual cost of attrition</p>' +
-          '<p class="calc-error">Enter a positive number in every field to see the figures.</p>';
+        out.innerHTML = '<p class="calc-headline">Indicative award exposure</p>' +
+          '<p class="calc-error">Enter a positive number in every field to see the band.</p>';
         return;
       }
 
-      var replacementCost = salary * (factor / 100);
-      var leaversNow    = headcount * (attrition / 100);
-      var leaversTarget = headcount * (Math.min(target, attrition) / 100);
-      var costNow    = leaversNow * replacementCost;
-      var costTarget = leaversTarget * replacementCost;
-      var savings    = costNow - costTarget;
-      var pctOfPayroll = headcount * salary > 0 ? (costNow / (headcount * salary)) * 100 : 0;
-      var barMax = Math.max(costNow, 1);
+      claims = Math.max(1, Math.round(claims));
+      var cappedMonths = Math.min(months, BACKWAGES_CAP_MONTHS);
+      var cut = Math.min(deduction, 100) / 100;
+
+      var backwages  = salary * cappedMonths * (1 - cut);
+      var inLieu     = salary * Math.floor(years);          // one month per completed year
+      var perClaim   = backwages + inLieu;
+      var total      = perClaim * claims;
+      var barMax     = Math.max(backwages, inLieu, 1);
+
+      var capNote = months > BACKWAGES_CAP_MONTHS
+        ? NUM0.format(months) + " months to award, capped at " + BACKWAGES_CAP_MONTHS + " for backwages"
+        : NUM0.format(cappedMonths) + " months of backwages, under the " + BACKWAGES_CAP_MONTHS + "-month cap";
 
       out.innerHTML =
-        '<p class="calc-headline">Annual cost of attrition</p>' +
-        '<p class="calc-big">' + sgd(costNow) + "</p>" +
-        '<p class="calc-big-label">' + NUM0.format(Math.round(leaversNow)) + " replacements a year at " +
-          sgd(replacementCost) + " each — about " + NUM1.format(pctOfPayroll) + "% of frontline payroll.</p>" +
+        '<p class="calc-headline">Indicative award exposure' + (claims > 1 ? " · " + claims + " matters" : "") + '</p>' +
+        '<p class="calc-big">' + myr(total) + "</p>" +
+        '<p class="calc-big-label">' +
+          (claims > 1 ? myr(perClaim) + " per matter. " : "") +
+          esc(capNote) + (cut > 0 ? ", less a " + NUM0.format(deduction) + "% contributory deduction" : "") + ".</p>" +
 
         '<div class="calc-bars">' +
           '<div>' +
-            '<p class="calc-bar-label"><span>Today at ' + NUM1.format(attrition) + '%</span><b>' + sgd(costNow) + "</b></p>" +
-            '<div class="calc-bar-track"><div class="calc-bar-fill now" data-w="100"></div></div>' +
+            '<p class="calc-bar-label"><span>Backwages</span><b>' + myr(backwages) + "</b></p>" +
+            '<div class="calc-bar-track"><div class="calc-bar-fill now" data-w="' + ((backwages / barMax) * 100) + '"></div></div>' +
           "</div>" +
           '<div>' +
-            '<p class="calc-bar-label"><span>At target ' + NUM1.format(Math.min(target, attrition)) + '%</span><b>' + sgd(costTarget) + "</b></p>" +
-            '<div class="calc-bar-track"><div class="calc-bar-fill target" data-w="' + ((costTarget / barMax) * 100) + '"></div></div>' +
+            '<p class="calc-bar-label"><span>Compensation in lieu of reinstatement</span><b>' + myr(inLieu) + "</b></p>" +
+            '<div class="calc-bar-track"><div class="calc-bar-fill target" data-w="' + ((inLieu / barMax) * 100) + '"></div></div>' +
           "</div>" +
         "</div>" +
 
         '<div class="calc-savings">' +
-          '<p class="calc-savings-value">' + sgd(savings) + " a year</p>" +
-          '<p class="calc-savings-label">Recovered by moving attrition from ' + NUM1.format(attrition) + "% to " +
-            NUM1.format(Math.min(target, attrition)) + "%. Our frontline engagement engagements average a 21% relative reduction in year one.</p>" +
+          '<p class="calc-savings-value">' + myr(perClaim) + " per matter</p>" +
+          '<p class="calc-savings-label">Before legal costs, management time and the effect on the next bargaining cycle. ' +
+            "A rebuilt inquiry process usually costs a fraction of one award — which is the whole argument for doing it before the claim, not after.</p>" +
         "</div>" +
 
         '<div class="calc-meta">' +
-          "<div><span>Leavers a year, today</span><b>" + NUM0.format(Math.round(leaversNow)) + "</b></div>" +
-          "<div><span>Leavers a year, at target</span><b>" + NUM0.format(Math.round(leaversTarget)) + "</b></div>" +
-          "<div><span>Replacement cost per exit</span><b>" + sgd(replacementCost) + "</b></div>" +
-          "<div><span>Frontline payroll</span><b>" + sgd(headcount * salary) + "</b></div>" +
+          "<div><span>Backwages months applied</span><b>" + NUM0.format(cappedMonths) + "</b></div>" +
+          "<div><span>Completed years counted</span><b>" + NUM0.format(Math.floor(years)) + "</b></div>" +
+          "<div><span>Monthly salary</span><b>" + myr(salary) + "</b></div>" +
+          "<div><span>Matters in play</span><b>" + NUM0.format(claims) + "</b></div>" +
         "</div>";
 
       requestAnimationFrame(function () {
@@ -521,7 +579,7 @@
     var interestSel = $("#fInterest");
     if (interestSel && HR.services) {
       interestSel.innerHTML =
-        '<option value="">Not sure yet — start with a diagnosis</option>' +
+        '<option value="">Not sure yet — start with an IR review</option>' +
         HR.services.map(function (s) { return "<option>" + esc(s.name) + "</option>"; }).join("");
     }
 
@@ -574,7 +632,9 @@
         role: $("#fRole").value.trim(),
         email: $("#fEmail").value.trim(),
         phone: $("#fPhone").value.trim(),
+        country: $("#fCountry").value,
         sector: $("#fSector").value,
+        union: $("#fUnion").value,
         headcount: $("#fHeadcount").value,
         interest: $("#fInterest").value,
         message: $("#fMessage").value.trim(),
@@ -680,6 +740,7 @@
   renderPhases();
   renderCases();
   renderQuotes();
+  renderMalaysia();
   renderDiagnostic();
   initCalculator();
   initEnquiry();
