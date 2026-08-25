@@ -4,7 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Travel Explorer — a static single-page travel guide site built in vanilla HTML/CSS/JS. No frameworks, no build step, no backend, no package manager.
+Two independent static sites in one repository, both vanilla HTML/CSS/JS — no frameworks, no build step, no backend, no package manager. GitHub Pages deploys the repo root, so each site is served from its own path.
+
+1. **Travel Explorer** (repo root, `/`) — a single-page travel guide. Everything below describes this site unless stated otherwise.
+2. **Foundry HR** (`hr/`, `/hr/`) — a marketing site for an industrial HR services firm. Self-contained; see `hr/README.md` and the section at the end of this file.
 
 ## Running
 
@@ -47,3 +50,20 @@ The original spec (`prompt_travel.md`) was truncated mid-file. **Currency Conver
 ### Featured guides
 
 `renderFeaturedGuides()` in `app.js` hardcodes `["seoul", "tokyo", "bali"]` as the three editor's-pick cities shown in the `#guides` strip. To change featured cities, edit that array.
+
+## Foundry HR (`hr/`)
+
+A separate static site under `hr/`, sharing the no-build / no-ES-modules constraints but none of the travel site's code. Load order in `hr/index.html`: `data/practice.js` (declares `window.HR`) → `app.js`.
+
+- **`hr/data/practice.js`** — all copy and figures: `{ proof, sectors, services, phases, cases, diagnostic, credentials, testimonials }`. The whole page renders from this object, so content edits happen here only.
+- **`hr/app.js`** — single IIFE. Section renderers, a case-study modal, an eight-question diagnostic, a cost-of-attrition calculator, and the enquiry form.
+- **`hr/styles.css`** — own token set in `:root` (graphite/steel with a safety-amber accent). Space Grotesk + Inter + IBM Plex Mono via Google Fonts. Breakpoints at 1040/900/640/420px.
+
+### Hard constraints (don't break)
+
+- **No external images.** Sector icons and the wordmark are inline SVG; the hero texture, hazard rule and calculator bars are CSS. The site is deliberately immune to dead image URLs — don't add remote images.
+- **localStorage keys must stay namespaced.** Enquiries live under `foundryhr:enquiries`, not `enquiries` — Pages serves both sites from the same origin, so an unprefixed key would collide with the travel site's storage.
+
+### Placeholder content
+
+Every statistic, case study, client quote and credential in `hr/data/practice.js` is illustrative copy for a firm that does not yet have a track record. `index.html` carries an HTML comment and a visible footer notice saying so. Don't present these as real results, and don't remove the footer notice until the owner supplies verified figures.

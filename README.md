@@ -21,6 +21,11 @@ This project contains a lightweight single-page travel guide featuring destinati
 
 Open `index.html` directly in a browser. No build tools or server are required.
 
+## Other sites in this repository
+
+- `hr/` — **Foundry HR**, a static marketing site for an industrial HR services
+  firm (own HTML/CSS/JS, same no-build constraints). See `hr/README.md`.
+
 ## Notes
 
 - The app is designed to run from `file://`, so it does not use ES modules or package managers.

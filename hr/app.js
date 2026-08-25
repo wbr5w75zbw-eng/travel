@@ -1,0 +1,687 @@
+// ============================================================
+// Foundry HR — interactivity
+// Plain script (no ES modules) so the site runs from file://.
+// Reads window.HR from data/practice.js, which must load first.
+// ============================================================
+
+(function () {
+  "use strict";
+
+  var HR = window.HR || {};
+  var STORE_KEY = "foundryhr:enquiries";   // namespaced: this origin hosts other pages too
+
+  var $  = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  var NUM0 = new Intl.NumberFormat("en-SG", { maximumFractionDigits: 0 });
+  var NUM1 = new Intl.NumberFormat("en-SG", { maximumFractionDigits: 1 });
+
+  // Intl renders SGD as a bare "$" in en-SG; industrial buyers here expect "S$".
+  function sgd(n) {
+    var v = Math.round(n);
+    return (v < 0 ? "-" : "") + "S$" + NUM0.format(Math.abs(v));
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  // Minimal line-art icon set for the sector list.
+  var ICONS = {
+    gear:  '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/>',
+    box:   '<path d="M3 8l9-4.5L21 8v8l-9 4.5L3 16z"/><path d="M3 8l9 4.5L21 8M12 12.5V20.5"/>',
+    anchor:'<circle cx="12" cy="4.5" r="2"/><path d="M12 6.5v14M7 11h10M4 15.5a8 8 0 0 0 16 0"/>',
+    crane: '<path d="M4 21h9M6.5 21V6h11M17.5 6l-4 4M17.5 6v3.5M13.5 10v4M11.5 14h4"/>',
+    flask: '<path d="M9.5 3h5M10.5 3v6L5 19.5A1.5 1.5 0 0 0 6.3 21h11.4a1.5 1.5 0 0 0 1.3-1.5L13.5 9V3"/><path d="M7.8 15h8.4"/>',
+    leaf:  '<path d="M20 4c0 9-5.5 14-12 14H4c0-9 5.5-14 12-14z"/><path d="M4 20c3-5 7-8 11-9.5"/>'
+  };
+
+  function icon(name) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">' +
+      (ICONS[name] || ICONS.gear) + "</svg>";
+  }
+
+  // ==========================================================
+  // Hero proof strip (with count-up on first view)
+  // ==========================================================
+  function renderProof() {
+    var strip = $("#proofStrip");
+    if (!strip || !HR.proof) return;
+
+    strip.innerHTML = HR.proof.map(function (p) {
+      return '<li>' +
+        '<p class="proof-value" data-target="' + p.value + '" data-format="' + (p.format || "plain") + '">' +
+          '<span class="pv-num">0</span><span class="pv-suffix">' + esc(p.suffix || "") + '</span>' +
+        '</p>' +
+        '<p class="proof-label">' + esc(p.label) + '</p>' +
+      '</li>';
+    }).join("");
+
+    countUpWhenVisible(strip);
+  }
+
+  function formatProof(n, format) {
+    if (format === "compact") {
+      return n >= 1000 ? NUM1.format(n / 1000) + "k" : NUM0.format(n);
+    }
+    return NUM0.format(n);
+  }
+
+  function countUpWhenVisible(strip) {
+    var values = $$(".proof-value", strip);
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function settle() {
+      values.forEach(function (el) {
+        var target = Number(el.getAttribute("data-target")) || 0;
+        $(".pv-num", el).textContent = formatProof(target, el.getAttribute("data-format"));
+      });
+    }
+
+    if (reduced || !("IntersectionObserver" in window)) { settle(); return; }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        values.forEach(function (el) {
+          var target = Number(el.getAttribute("data-target")) || 0;
+          var format = el.getAttribute("data-format");
+          var num = $(".pv-num", el);
+          var start = performance.now();
+          var dur = 1100;
+          (function step(now) {
+            var t = Math.min(1, (now - start) / dur);
+            var eased = 1 - Math.pow(1 - t, 3);
+            num.textContent = formatProof(Math.round(target * eased), format);
+            if (t < 1) requestAnimationFrame(step);
+          })(start);
+        });
+      });
+    }, { threshold: 0.2 });
+
+    io.observe(strip);
+  }
+
+  // ==========================================================
+  // Sectors, credentials, services, phases
+  // ==========================================================
+  function renderSectors() {
+    var list = $("#sectorList");
+    if (!list || !HR.sectors) return;
+    list.innerHTML = HR.sectors.map(function (s) {
+      return '<li>' +
+        '<span class="sector-ico" aria-hidden="true">' + icon(s.icon) + '</span>' +
+        '<span class="sector-text">' +
+          '<span class="sector-name">' + esc(s.name) + '</span>' +
+          '<span class="sector-note">' + esc(s.note) + '</span>' +
+        '</span>' +
+      '</li>';
+    }).join("");
+  }
+
+  function renderCredentials() {
+    var dl = $("#credList");
+    if (!dl || !HR.credentials) return;
+    dl.innerHTML = HR.credentials.map(function (c) {
+      return "<dt>" + esc(c.label) + "</dt><dd>" + esc(c.value) + "</dd>";
+    }).join("");
+  }
+
+  function renderServices() {
+    var grid = $("#serviceGrid");
+    if (!grid || !HR.services) return;
+
+    grid.innerHTML = HR.services.map(function (s, i) {
+      var no = String(i + 1).padStart(2, "0");
+      return '<article class="service-card reveal" id="svc-' + esc(s.id) + '">' +
+        '<p class="svc-no">' + no + '</p>' +
+        '<h3 class="svc-name">' + esc(s.name) + '</h3>' +
+        '<p class="svc-kicker">' + esc(s.kicker) + '</p>' +
+        '<p class="svc-summary">' + esc(s.summary) + '</p>' +
+        '<ul class="svc-deliverables">' +
+          s.deliverables.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") +
+        '</ul>' +
+        '<div class="svc-outcomes">' +
+          s.outcomes.map(function (o) {
+            return '<div>' +
+              '<p class="svc-outcome-metric">' + esc(o.metric) + '</p>' +
+              '<p class="svc-outcome-label">' + esc(o.label) + '</p>' +
+            '</div>';
+          }).join("") +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    var footer = $("#footerServices");
+    if (footer) {
+      footer.innerHTML = HR.services.slice(0, 6).map(function (s) {
+        return '<li><a href="#svc-' + esc(s.id) + '">' + esc(s.name) + "</a></li>";
+      }).join("");
+    }
+  }
+
+  function renderPhases() {
+    var track = $("#phaseTrack");
+    if (!track || !HR.phases) return;
+    track.innerHTML = HR.phases.map(function (p) {
+      return '<li class="phase-card reveal">' +
+        '<p class="phase-no">PHASE ' + esc(p.no) + '</p>' +
+        '<h3 class="phase-name">' + esc(p.name) + '</h3>' +
+        '<p class="phase-dur">' + esc(p.duration) + '</p>' +
+        '<p class="phase-body">' + esc(p.body) + '</p>' +
+        '<p class="phase-out">' + esc(p.output) + '</p>' +
+      '</li>';
+    }).join("");
+  }
+
+  // ==========================================================
+  // Case studies + modal
+  // ==========================================================
+  function renderCases() {
+    var grid = $("#caseGrid");
+    if (!grid || !HR.cases) return;
+
+    grid.innerHTML = HR.cases.map(function (c) {
+      return '<button type="button" class="case-card reveal" data-case="' + esc(c.id) + '">' +
+        '<p class="case-sector">' + esc(c.sector) + '</p>' +
+        '<h3 class="case-headline">' + esc(c.headline) + '</h3>' +
+        '<p class="case-scale">' + esc(c.scale) + '</p>' +
+        '<div class="case-results">' +
+          c.results.slice(0, 2).map(function (r) {
+            return '<div>' +
+              '<p class="case-result-value">' + esc(r.value) + '</p>' +
+              '<p class="case-result-label">' + esc(r.label) + '</p>' +
+            '</div>';
+          }).join("") +
+        '</div>' +
+        '<p class="case-more">Read the engagement <span aria-hidden="true">&rarr;</span></p>' +
+      '</button>';
+    }).join("");
+
+    grid.addEventListener("click", function (e) {
+      var card = e.target.closest("[data-case]");
+      if (card) openCase(card.getAttribute("data-case"), card);
+    });
+  }
+
+  function renderQuotes() {
+    var row = $("#quoteRow");
+    if (!row || !HR.testimonials) return;
+    row.innerHTML = HR.testimonials.map(function (t) {
+      return '<figure class="quote-card reveal">' +
+        "<blockquote>" + esc(t.text) + "</blockquote>" +
+        '<figcaption class="quote-attr"><strong>' + esc(t.name) + "</strong>" + esc(t.org) + "</figcaption>" +
+      "</figure>";
+    }).join("");
+  }
+
+  var modal = $("#caseModal");
+  var modalBody = $("#caseModalBody");
+  var lastFocused = null;
+
+  function openCase(id, trigger) {
+    var c = (HR.cases || []).filter(function (x) { return x.id === id; })[0];
+    if (!c || !modal) return;
+    lastFocused = trigger || document.activeElement;
+
+    modalBody.innerHTML =
+      '<p class="modal-sector">' + esc(c.sector) + "</p>" +
+      '<h2 class="modal-title" id="caseModalTitle">' + esc(c.headline) + "</h2>" +
+      '<p class="modal-scale">' + esc(c.scale) + "</p>" +
+
+      '<p class="modal-h">The situation</p>' +
+      "<p>" + esc(c.challenge) + "</p>" +
+
+      '<p class="modal-h">What we did</p>' +
+      '<ul class="modal-list">' +
+        c.intervention.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") +
+      "</ul>" +
+
+      '<p class="modal-h">Measured outcome</p>' +
+      '<div class="modal-results">' +
+        c.results.map(function (r) {
+          return '<div class="modal-result">' +
+            "<b>" + esc(r.value) + "</b>" +
+            "<span>" + esc(r.label) + "</span>" +
+            "<em>" + esc(r.note) + "</em>" +
+          "</div>";
+        }).join("") +
+      "</div>" +
+
+      '<div class="modal-quote">' +
+        "<blockquote>" + esc(c.quote.text) + "</blockquote>" +
+        "<cite>" + esc(c.quote.role) + "</cite>" +
+      "</div>";
+
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    var closeBtn = $(".modal-close", modal);
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeCase() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target.hasAttribute("data-close-modal")) closeCase();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeCase();
+      if (e.key === "Tab" && !modal.hidden) trapFocus(e);
+    });
+  }
+
+  function trapFocus(e) {
+    var focusables = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', modal)
+      .filter(function (el) { return el.offsetParent !== null; });
+    if (!focusables.length) return;
+    var first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  // ==========================================================
+  // Engagement diagnostic
+  // ==========================================================
+  function renderDiagnostic() {
+    var wrap = $("#diagQuestions");
+    var diag = HR.diagnostic;
+    if (!wrap || !diag) return;
+
+    var intro = $("#diagIntro");
+    if (intro) intro.textContent = diag.intro;
+
+    wrap.innerHTML = diag.questions.map(function (q, qi) {
+      return '<fieldset class="diag-q">' +
+        '<legend class="diag-q-head">' +
+          '<span class="diag-q-no">Q' + String(qi + 1).padStart(2, "0") + "</span> " +
+          '<span class="diag-q-text">' + esc(q.q) + "</span>" +
+        "</legend>" +
+        '<div class="diag-opts">' +
+          q.options.map(function (o, oi) {
+            var id = "q" + qi + "o" + oi;
+            return '<label class="diag-opt" for="' + id + '">' +
+              '<input type="radio" id="' + id + '" name="q' + qi + '" value="' + o.s + '" />' +
+              "<span>" + esc(o.t) + "</span>" +
+            "</label>";
+          }).join("") +
+        "</div>" +
+      "</fieldset>";
+    }).join("");
+
+    var form = $("#diagForm");
+    var progress = $("#diagProgress");
+    var result = $("#diagResult");
+    var total = diag.questions.length;
+
+    function answered() {
+      return $$('input[type="radio"]:checked', form).length;
+    }
+
+    function updateProgress() {
+      if (progress) {
+        progress.textContent = answered() + " of " + total + " answered";
+        progress.classList.remove("is-error");
+      }
+    }
+
+    form.addEventListener("change", function (e) {
+      var input = e.target;
+      if (input.type !== "radio") return;
+      // Explicit selected state (works even where :has() is unsupported).
+      $$('input[name="' + input.name + '"]', form).forEach(function (sib) {
+        sib.closest(".diag-opt").classList.toggle("is-picked", sib.checked);
+      });
+      updateProgress();
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (answered() < total) {
+        if (progress) {
+          progress.textContent = "Answer all " + total + " questions to score (" + answered() + " done)";
+          progress.classList.add("is-error");
+        }
+        var firstBlank = diag.questions.map(function (_, i) { return i; })
+          .filter(function (i) { return !$('input[name="q' + i + '"]:checked', form); })[0];
+        var target = $('input[name="q' + firstBlank + '"]', form);
+        if (target) target.closest(".diag-q").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      showDiagResult(scoreDiagnostic(form), result);
+    });
+
+    var reset = $("#diagReset");
+    if (reset) {
+      reset.addEventListener("click", function () {
+        form.reset();
+        $$(".diag-opt", form).forEach(function (o) { o.classList.remove("is-picked"); });
+        if (result) { result.hidden = true; result.innerHTML = ""; }
+        updateProgress();
+      });
+    }
+
+    updateProgress();
+  }
+
+  function scoreDiagnostic(form) {
+    return $$('input[type="radio"]:checked', form).reduce(function (sum, i) {
+      return sum + Number(i.value);
+    }, 0);
+  }
+
+  function showDiagResult(score, result) {
+    var diag = HR.diagnostic;
+    var max = diag.questions.length * 3;
+    var band = diag.bands.filter(function (b) { return score >= b.min && score <= b.max; })[0] || diag.bands[0];
+
+    var recs = band.recommend.map(function (id) {
+      return (HR.services || []).filter(function (s) { return s.id === id; })[0];
+    }).filter(Boolean);
+
+    result.innerHTML =
+      '<div class="diag-score-row">' +
+        '<p class="diag-band">' + esc(band.name) + "</p>" +
+        '<p class="diag-score">Score ' + score + " / " + max + "</p>" +
+      "</div>" +
+      '<div class="diag-meter"><div class="diag-meter-fill"></div></div>' +
+      '<p class="diag-verdict">' + esc(band.verdict) + "</p>" +
+      '<p class="diag-rec-title">Where we would start</p>' +
+      '<div class="diag-recs">' +
+        recs.map(function (s) {
+          return '<a class="diag-rec" href="#svc-' + esc(s.id) + '">' +
+            "<strong>" + esc(s.name) + "</strong>" +
+            "<span>" + esc(s.kicker) + "</span>" +
+          "</a>";
+        }).join("") +
+      "</div>" +
+      '<div class="diag-cta">' +
+        '<a class="btn btn-primary" href="#contact">Discuss this on a floor walk</a>' +
+        '<p class="diag-disclaimer">Indicative only. A floor walk tests these answers against what is actually happening on shift.</p>' +
+      "</div>";
+
+    result.hidden = false;
+    requestAnimationFrame(function () {
+      var fill = $(".diag-meter-fill", result);
+      if (fill) fill.style.width = Math.round((score / max) * 100) + "%";
+    });
+    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  // ==========================================================
+  // Cost-of-attrition calculator
+  // ==========================================================
+  function initCalculator() {
+    var form = $("#calcForm");
+    var out = $("#calcOut");
+    if (!form || !out) return;
+
+    var inputs = {
+      headcount: $("#calcHeadcount"),
+      attrition: $("#calcAttrition"),
+      salary:    $("#calcSalary"),
+      factor:    $("#calcFactor"),
+      target:    $("#calcTarget")
+    };
+
+    function num(el) {
+      var v = parseFloat(el.value);
+      return isFinite(v) ? v : NaN;
+    }
+
+    function compute() {
+      var headcount = num(inputs.headcount);
+      var attrition = num(inputs.attrition);
+      var salary    = num(inputs.salary);
+      var factor    = num(inputs.factor);
+      var target    = num(inputs.target);
+
+      var invalid = [headcount, attrition, salary, factor, target].some(function (v) { return isNaN(v) || v < 0; });
+      if (invalid) {
+        out.innerHTML = '<p class="calc-headline">Annual cost of attrition</p>' +
+          '<p class="calc-error">Enter a positive number in every field to see the figures.</p>';
+        return;
+      }
+
+      var replacementCost = salary * (factor / 100);
+      var leaversNow    = headcount * (attrition / 100);
+      var leaversTarget = headcount * (Math.min(target, attrition) / 100);
+      var costNow    = leaversNow * replacementCost;
+      var costTarget = leaversTarget * replacementCost;
+      var savings    = costNow - costTarget;
+      var pctOfPayroll = headcount * salary > 0 ? (costNow / (headcount * salary)) * 100 : 0;
+      var barMax = Math.max(costNow, 1);
+
+      out.innerHTML =
+        '<p class="calc-headline">Annual cost of attrition</p>' +
+        '<p class="calc-big">' + sgd(costNow) + "</p>" +
+        '<p class="calc-big-label">' + NUM0.format(Math.round(leaversNow)) + " replacements a year at " +
+          sgd(replacementCost) + " each — about " + NUM1.format(pctOfPayroll) + "% of frontline payroll.</p>" +
+
+        '<div class="calc-bars">' +
+          '<div>' +
+            '<p class="calc-bar-label"><span>Today at ' + NUM1.format(attrition) + '%</span><b>' + sgd(costNow) + "</b></p>" +
+            '<div class="calc-bar-track"><div class="calc-bar-fill now" data-w="100"></div></div>' +
+          "</div>" +
+          '<div>' +
+            '<p class="calc-bar-label"><span>At target ' + NUM1.format(Math.min(target, attrition)) + '%</span><b>' + sgd(costTarget) + "</b></p>" +
+            '<div class="calc-bar-track"><div class="calc-bar-fill target" data-w="' + ((costTarget / barMax) * 100) + '"></div></div>' +
+          "</div>" +
+        "</div>" +
+
+        '<div class="calc-savings">' +
+          '<p class="calc-savings-value">' + sgd(savings) + " a year</p>" +
+          '<p class="calc-savings-label">Recovered by moving attrition from ' + NUM1.format(attrition) + "% to " +
+            NUM1.format(Math.min(target, attrition)) + "%. Our frontline engagement engagements average a 21% relative reduction in year one.</p>" +
+        "</div>" +
+
+        '<div class="calc-meta">' +
+          "<div><span>Leavers a year, today</span><b>" + NUM0.format(Math.round(leaversNow)) + "</b></div>" +
+          "<div><span>Leavers a year, at target</span><b>" + NUM0.format(Math.round(leaversTarget)) + "</b></div>" +
+          "<div><span>Replacement cost per exit</span><b>" + sgd(replacementCost) + "</b></div>" +
+          "<div><span>Frontline payroll</span><b>" + sgd(headcount * salary) + "</b></div>" +
+        "</div>";
+
+      requestAnimationFrame(function () {
+        $$(".calc-bar-fill", out).forEach(function (bar) {
+          bar.style.width = Math.max(0, Math.min(100, Number(bar.getAttribute("data-w")))) + "%";
+        });
+      });
+    }
+
+    Object.keys(inputs).forEach(function (k) {
+      inputs[k].addEventListener("input", compute);
+    });
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    compute();
+  }
+
+  // ==========================================================
+  // Enquiry form
+  // ==========================================================
+  function initEnquiry() {
+    var form = $("#enquiryForm");
+    if (!form) return;
+
+    var sectorSel = $("#fSector");
+    if (sectorSel && HR.sectors) {
+      sectorSel.innerHTML = HR.sectors.map(function (s) {
+        return "<option>" + esc(s.name) + "</option>";
+      }).join("") + "<option>Other industrial operation</option>";
+    }
+
+    var interestSel = $("#fInterest");
+    if (interestSel && HR.services) {
+      interestSel.innerHTML =
+        '<option value="">Not sure yet — start with a diagnosis</option>' +
+        HR.services.map(function (s) { return "<option>" + esc(s.name) + "</option>"; }).join("");
+    }
+
+    var status = $("#formStatus");
+
+    function setError(id, message) {
+      var input = $("#" + id);
+      var slot = $('[data-error-for="' + id + '"]');
+      if (slot) slot.textContent = message || "";
+      if (input) {
+        if (message) input.setAttribute("aria-invalid", "true");
+        else input.removeAttribute("aria-invalid");
+      }
+      return !message;
+    }
+
+    function validate() {
+      var ok = true;
+      ok = setError("fName", $("#fName").value.trim() ? "" : "Tell us who to ask for.") && ok;
+      ok = setError("fCompany", $("#fCompany").value.trim() ? "" : "Which company or site?") && ok;
+
+      var email = $("#fEmail").value.trim();
+      var emailMsg = !email ? "We need a work email to reply to."
+        : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "" : "That email address doesn't look right.");
+      ok = setError("fEmail", emailMsg) && ok;
+
+      return ok;
+    }
+
+    ["fName", "fCompany", "fEmail"].forEach(function (id) {
+      var el = $("#" + id);
+      if (el) el.addEventListener("blur", validate);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      status.className = "form-status";
+
+      if (!validate()) {
+        status.textContent = "Please fix the highlighted fields.";
+        status.classList.add("err");
+        var firstBad = $('[aria-invalid="true"]', form);
+        if (firstBad) firstBad.focus();
+        return;
+      }
+
+      var entry = {
+        name: $("#fName").value.trim(),
+        company: $("#fCompany").value.trim(),
+        role: $("#fRole").value.trim(),
+        email: $("#fEmail").value.trim(),
+        phone: $("#fPhone").value.trim(),
+        sector: $("#fSector").value,
+        headcount: $("#fHeadcount").value,
+        interest: $("#fInterest").value,
+        message: $("#fMessage").value.trim(),
+        submittedAt: new Date().toISOString()
+      };
+
+      var saved = save(entry);
+
+      status.textContent = saved
+        ? "Thank you, " + entry.name.split(" ")[0] + ". Your request is recorded — we reply within one working day. " +
+          "(No mail backend is configured yet, so this is stored in your browser only.)"
+        : "Your details couldn't be stored locally, but nothing else is broken — email us directly and we'll pick it up.";
+      status.classList.add(saved ? "ok" : "err");
+
+      if (saved) form.reset();
+    });
+
+    function save(entry) {
+      try {
+        var all = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+        if (!Array.isArray(all)) all = [];
+        all.push(entry);
+        localStorage.setItem(STORE_KEY, JSON.stringify(all));
+        return true;
+      } catch (err) {
+        return false;   // private mode, quota, or file:// restrictions
+      }
+    }
+  }
+
+  // ==========================================================
+  // Chrome: nav toggle, active section, scroll progress, reveal
+  // ==========================================================
+  function initChrome() {
+    var year = $("#year");
+    if (year) year.textContent = new Date().getFullYear();
+
+    var toggle = $("#navToggle");
+    var nav = $("#mainNav");
+    if (toggle && nav) {
+      toggle.addEventListener("click", function () {
+        var open = nav.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+      nav.addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+          nav.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    var progress = $("#headerProgress");
+    var navLinks = $$("#mainNav a[href^='#']");
+    var sections = navLinks
+      .map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+      .filter(Boolean);
+
+    function onScroll() {
+      if (progress) {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+      }
+      var pos = window.scrollY + 140;
+      var currentId = null;
+      sections.forEach(function (sec) {
+        if (sec.offsetTop <= pos) currentId = sec.id;
+      });
+      navLinks.forEach(function (a) {
+        a.classList.toggle("is-active", a.getAttribute("href") === "#" + currentId);
+      });
+    }
+
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { onScroll(); ticking = false; });
+    }, { passive: true });
+    onScroll();
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      $$(".reveal").forEach(function (el) { io.observe(el); });
+    } else {
+      $$(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+    }
+  }
+
+  // ==========================================================
+  // Boot
+  // ==========================================================
+  renderProof();
+  renderSectors();
+  renderCredentials();
+  renderServices();
+  renderPhases();
+  renderCases();
+  renderQuotes();
+  renderDiagnostic();
+  initCalculator();
+  initEnquiry();
+  initChrome();
+})();

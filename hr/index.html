@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foundry HR — Industrial HR partners. Engagement you can measure.</title>
+  <meta name="description" content="Foundry HR runs the people side of industrial operations — workforce planning, industrial talent acquisition, IR, payroll compliance, frontline engagement and leadership. Outcomes measured in retention, safety and cost." />
+  <meta name="theme-color" content="#0f1418" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <!--
+    SITE OWNER: statistics, case studies, client quotes and credentials in
+    data/practice.js are placeholder copy for a new firm. Replace them with
+    verified figures before publishing this site publicly.
+  -->
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="Foundry HR — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" role="img" focusable="false">
+          <rect x="1" y="1" width="38" height="38" rx="3" class="bm-frame"/>
+          <path d="M11 29V11h16" class="bm-stroke"/>
+          <path d="M11 20h11" class="bm-stroke"/>
+          <circle cx="28.5" cy="26" r="3.5" class="bm-dot"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Foundry HR</span>
+        <span class="brand-sub">Industrial HR Partners</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Primary">
+      <a href="#expertise">Expertise</a>
+      <a href="#services">Services</a>
+      <a href="#method">How we work</a>
+      <a href="#outcomes">Outcomes</a>
+      <a href="#diagnostic">Diagnostic</a>
+      <a href="#calculator">Cost of attrition</a>
+      <a class="nav-cta" href="#contact">Book a floor walk</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="header-progress" id="headerProgress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Singapore · Manufacturing, Logistics, Marine, Process</p>
+
+      <h1 class="hero-title">
+        Your plant runs on people.<br />
+        We make that <em>measurable</em>.
+      </h1>
+
+      <p class="hero-lede">
+        Foundry HR is an industrial HR practice built by people who have run plant HR, not
+        by consultants who have read about it. We take the workforce problems that show up
+        in your production numbers — attrition, absenteeism, shift gaps, grievances,
+        incidents — and we close them against baselines we agree with you up front.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Book a floor walk</a>
+        <a class="btn btn-ghost" href="#diagnostic">Take the 2-minute diagnostic</a>
+      </div>
+
+      <ul class="proof-strip" id="proofStrip" aria-label="Practice track record"></ul>
+    </div>
+
+    <div class="hazard-rule" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ EXPERTISE / SECTORS ============ -->
+  <section class="section" id="expertise">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-no">01</p>
+        <h2 class="section-title">Experience earned on the floor</h2>
+        <p class="section-lede">
+          Industrial HR is not corporate HR with a hard hat on. Rotating shifts, work pass
+          quotas, union agreements, contractor workforces and safety exposure change every
+          answer. Our consultants have carried these problems as employees before advising
+          on them as partners.
+        </p>
+      </header>
+
+      <div class="split">
+        <div class="split-main">
+          <ul class="sector-list" id="sectorList" aria-label="Sectors served"></ul>
+        </div>
+        <aside class="split-side">
+          <div class="panel panel-dark">
+            <h3 class="panel-title">How we're set up</h3>
+            <dl class="cred-list" id="credList"></dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section section-alt" id="services">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-no">02</p>
+        <h2 class="section-title">What we run for you</h2>
+        <p class="section-lede">
+          Eight practice areas. Take one, or let us operate the whole function. Every
+          engagement carries agreed outcome metrics — the figures under each card are
+          typical results from our engagements, not aspirations.
+        </p>
+      </header>
+
+      <div class="service-grid" id="serviceGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ METHOD ============ -->
+  <section class="section" id="method">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-no">03</p>
+        <h2 class="section-title">How an engagement runs</h2>
+        <p class="section-lede">
+          Four phases, roughly sixteen weeks to steady state. No phase ends without a
+          named owner on your side and a number on the board.
+        </p>
+      </header>
+
+      <ol class="phase-track" id="phaseTrack"></ol>
+
+      <div class="pledge">
+        <div class="pledge-mark" aria-hidden="true">%</div>
+        <div class="pledge-body">
+          <h3>Between 15% and 30% of our fee is tied to your outcome metrics.</h3>
+          <p>
+            Baselines are agreed before work starts and measured from your systems, not
+            ours. If the number doesn't move, we don't collect that portion — which is
+            also why we will tell you early when a target is the wrong one to chase.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OUTCOMES / CASE STUDIES ============ -->
+  <section class="section section-dark" id="outcomes">
+    <div class="wrap">
+      <header class="section-head section-head-dark">
+        <p class="section-no">04</p>
+        <h2 class="section-title">Outcomes, with the working shown</h2>
+        <p class="section-lede">
+          Four engagements, four numbers that mattered to the person who signed the
+          contract. Select any case to see the diagnosis and what was actually done.
+        </p>
+      </header>
+
+      <div class="case-grid" id="caseGrid"></div>
+
+      <div class="quote-row" id="quoteRow" aria-label="Client feedback"></div>
+    </div>
+  </section>
+
+  <!-- ============ DIAGNOSTIC ============ -->
+  <section class="section" id="diagnostic">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-no">05</p>
+        <h2 class="section-title">Where does your people system stand?</h2>
+        <p class="section-lede" id="diagIntro"></p>
+      </header>
+
+      <div class="tool-shell">
+        <form class="diag-form" id="diagForm" novalidate>
+          <div id="diagQuestions" class="diag-questions"></div>
+          <div class="diag-actions">
+            <button type="submit" class="btn btn-primary">Score my operation</button>
+            <button type="button" class="btn btn-quiet" id="diagReset">Reset</button>
+            <p class="diag-progress" id="diagProgress" aria-live="polite">0 of 8 answered</p>
+          </div>
+        </form>
+
+        <div class="diag-result" id="diagResult" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section class="section section-alt" id="calculator">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-no">06</p>
+        <h2 class="section-title">What is attrition costing you?</h2>
+        <p class="section-lede">
+          Replacement cost runs at roughly a third of annual salary once you count
+          recruitment, induction, supervisor time and the productivity gap while a new
+          operator ramps. Put your numbers in and see the annual figure.
+        </p>
+      </header>
+
+      <div class="calc-shell">
+        <form class="calc-form" id="calcForm" novalidate>
+          <div class="field">
+            <label for="calcHeadcount">Frontline headcount</label>
+            <input type="number" id="calcHeadcount" min="1" max="100000" step="1" value="450" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="calcAttrition">Current annual voluntary attrition <span class="unit">%</span></label>
+            <input type="number" id="calcAttrition" min="0" max="100" step="0.5" value="28" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="calcSalary">Average annual salary <span class="unit">S$</span></label>
+            <input type="number" id="calcSalary" min="0" max="1000000" step="500" value="36000" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="calcFactor">Replacement cost, as % of salary</label>
+            <input type="number" id="calcFactor" min="0" max="200" step="1" value="33" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="calcTarget">Target attrition after 12 months <span class="unit">%</span></label>
+            <input type="number" id="calcTarget" min="0" max="100" step="0.5" value="18" inputmode="decimal" />
+          </div>
+          <p class="calc-note">
+            Figures update as you type. Nothing is sent anywhere — this runs entirely in
+            your browser.
+          </p>
+        </form>
+
+        <div class="calc-out" id="calcOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section-dark" id="contact">
+    <div class="wrap">
+      <div class="contact-layout">
+        <div class="contact-copy">
+          <p class="section-no">07</p>
+          <h2 class="section-title">Start with a floor walk</h2>
+          <p class="section-lede">
+            No pitch deck. Two of our consultants spend half a day on your site across at
+            least two shifts, and come back with what we saw and what it is costing you.
+            We will tell you if you don't need us.
+          </p>
+
+          <ul class="contact-facts">
+            <li><span class="cf-label">Response</span><span class="cf-value">Within one working day</span></li>
+            <li><span class="cf-label">Floor walk</span><span class="cf-value">Half day, no obligation</span></li>
+            <li><span class="cf-label">Findings pack</span><span class="cf-value">Within two weeks</span></li>
+            <li><span class="cf-label">Coverage</span><span class="cf-value">Singapore &amp; SEA operations</span></li>
+          </ul>
+        </div>
+
+        <form class="enquiry-form" id="enquiryForm" novalidate>
+          <div class="field">
+            <label for="fName">Name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="fName" name="name" autocomplete="name" required />
+            <p class="field-error" data-error-for="fName"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fCompany">Company <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="fCompany" name="company" autocomplete="organization" required />
+              <p class="field-error" data-error-for="fCompany"></p>
+            </div>
+            <div class="field">
+              <label for="fRole">Your role</label>
+              <input type="text" id="fRole" name="role" autocomplete="organization-title" placeholder="e.g. Plant Director" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fEmail">Work email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="fEmail" name="email" autocomplete="email" required />
+              <p class="field-error" data-error-for="fEmail"></p>
+            </div>
+            <div class="field">
+              <label for="fPhone">Phone</label>
+              <input type="tel" id="fPhone" name="phone" autocomplete="tel" placeholder="+65" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fSector">Sector</label>
+              <select id="fSector" name="sector"></select>
+            </div>
+            <div class="field">
+              <label for="fHeadcount">Site headcount</label>
+              <select id="fHeadcount" name="headcount">
+                <option>Under 80</option>
+                <option selected>80 – 250</option>
+                <option>250 – 800</option>
+                <option>800 – 2,000</option>
+                <option>Over 2,000</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fInterest">What do you want to move first?</label>
+            <select id="fInterest" name="interest"></select>
+          </div>
+
+          <div class="field">
+            <label for="fMessage">Anything we should know before the walk?</label>
+            <textarea id="fMessage" name="message" rows="4" placeholder="Shift pattern, union status, the number that worries you most…"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Request a floor walk</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <span class="brand-name">Foundry HR</span>
+      <p>
+        Industrial HR partners for manufacturing, logistics, marine, construction,
+        process and food production operations across Singapore and Southeast Asia.
+      </p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <h3>Practice</h3>
+      <ul id="footerServices"></ul>
+    </nav>
+    <nav class="footer-nav" aria-label="Footer sections">
+      <h3>Site</h3>
+      <ul>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#method">How we work</a></li>
+        <li><a href="#outcomes">Outcomes</a></li>
+        <li><a href="#diagnostic">Diagnostic</a></li>
+        <li><a href="#calculator">Cost of attrition</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    <p>&copy; <span id="year"></span> Foundry HR. All rights reserved.</p>
+    <p class="footer-note">Demonstration site — figures, case studies and quotes are placeholder content.</p>
+  </div>
+</footer>
+
+<!-- Case study modal shell, populated on demand -->
+<div class="modal" id="caseModal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+    <button class="modal-close" data-close-modal aria-label="Close">&times;</button>
+    <div class="modal-body" id="caseModalBody"></div>
+  </div>
+</div>
+
+<script src="data/practice.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
