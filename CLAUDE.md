@@ -55,8 +55,16 @@ The original spec (`prompt_travel.md`) was truncated mid-file. **Currency Conver
 
 A separate static site under `hr/` (the directory name predates the rename from an HR-services positioning to an industrial relations one — the path stays `hr/` so the deployed URL doesn't break). Shares the no-build / no-ES-modules constraints but none of the travel site's code. Load order in `hr/index.html`: `data/practice.js` (declares `window.HR`) → `app.js`.
 
-- **`hr/data/practice.js`** — all copy and figures: `{ proof, sectors, services, phases, cases, malaysia, diagnostic, credentials, testimonials }`. The whole page renders from this object, so content edits happen here only.
-- **`hr/app.js`** — single IIFE. Section renderers, a case-study modal, an eight-question IR exposure diagnostic, a dismissal-claim exposure calculator, and the enquiry form.
+- **`hr/data/practice.js`** — all copy and figures: `{ proof, sectors, services, phases, cases, banking, insights, malaysia, diagnostic, credentials, testimonials }`. The whole page renders from this object, so content edits happen here only.
+- **`hr/app.js`** — single IIFE. Section renderers, a shared modal (`showModal()`) used by both case studies and the insights reader, a filterable insights grid, an eight-question IR exposure diagnostic, a dismissal-claim exposure calculator, and the enquiry form.
+
+### Banking is the lead vertical
+
+`HR.banking` drives its own section: sector context (SBEU/SIEU in Singapore; NUBE/ABOM and MCBA industry-level bargaining in Malaysia; MAS and BNM conduct and reference-check obligations) plus eight use cases shaped `{ id, tag, title, situation, stake, whatWeDo[] }`. Two of the six case studies are banking matters. Keep the regulatory dimension in banking copy — it is what distinguishes the vertical from the rest of the page.
+
+### Insights posts
+
+`HR.insights.posts` renders the notes grid, its category filter chips (derived from the categories present) and the modal reader. A post body is an array of blocks: `{ p }`, `{ h }`, or `{ list: [] }`. Every post carries a footer stating it is general commentary and not legal advice — keep it. Publication dates and all statutory or regulatory references in these drafts are unverified placeholders and must be checked before the site is published.
 - **`hr/styles.css`** — own token set in `:root` (graphite/steel with a safety-amber accent). Space Grotesk + Inter + IBM Plex Mono via Google Fonts. Breakpoints at 1040/900/640/420px.
 
 ### Hard constraints (don't break)

@@ -17,10 +17,10 @@ Google Fonts.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Page structure: hero, practice, services, method, outcomes, Malaysia, diagnostic, calculator, contact |
+| `index.html` | Page structure: hero, practice, services, banking, method, outcomes, Malaysia, insights, diagnostic, calculator, contact |
 | `styles.css` | Design tokens + all styling. Graphite/steel palette with safety-amber accent |
 | `app.js` | Single IIFE — renders every section from `window.HR`, plus the three interactive tools |
-| `data/practice.js` | All copy and figures: `window.HR` (proof, sectors, services, phases, cases, malaysia, diagnostic, credentials, testimonials) |
+| `data/practice.js` | All copy and figures: `window.HR` (proof, sectors, services, phases, cases, banking, insights, malaysia, diagnostic, credentials, testimonials) |
 
 `data/practice.js` must load **before** `app.js`.
 
@@ -34,6 +34,8 @@ not verified fact. Specifically:
 - `HR.services[].outcomes` — the metric pairs on each service card
 - `HR.cases` — all four case studies, including results and quotes
 - `HR.testimonials` — all three quotes
+- `HR.banking` — the sector context claims and the outcome framing in the use cases
+- `HR.insights` — publication dates, and every statutory or regulatory reference
 - `HR.credentials` — coverage, frameworks, commercial model
 - `HR.malaysia` — **the entire Malaysia capacity section**: headcount, the Kuala
   Lumpur office and its opening year, the inquiry-chairperson panel, response-time
@@ -44,6 +46,41 @@ Publishing those as-is would present invented results as a track record. Edit
 `data/practice.js` first; nothing else needs to change, since the whole page
 renders from that file. The footer carries a visible placeholder notice
 (`.footer-note` in `index.html`) — remove it once the content is real.
+
+## Banking & financial services
+
+The largest single vertical, with its own nav item and section (`#banking`),
+rendered from `HR.banking`. It opens with the sector context — the unions on both
+sides (SBEU/SIEU in Singapore, NUBE/ABOM and industry-level bargaining through the
+MCBA in Malaysia), the regulators whose conduct and reference-check obligations sit
+on top of every misconduct exit, and where the headcount actually is.
+
+Then eight use cases, each structured the same way: the situation, what is actually
+at stake, and what we do. Conduct exits with a regulatory tail, branch
+consolidation, moving a back office across the causeway, bargaining inside a
+Malaysian industry agreement, a first union approach at an operations hub,
+performance exits challenged as disguised dismissal, return-to-office as a
+variation of terms, and reward/clawback disputes. Two of the six case studies are
+banking matters.
+
+To add a use case, append to `HR.banking.useCases` — `{ id, tag, title, situation,
+stake, whatWeDo[] }`. The grid and anchors handle themselves.
+
+## Insights
+
+`#insights` renders from `HR.insights.posts` — a card grid with category filter
+chips, and a full reading view that opens in the shared modal. Each post is
+`{ id, category, date, readTime, title, excerpt, body[], takeaway }`, where `body`
+is an array of blocks: `{ p }` for a paragraph, `{ h }` for a subheading,
+`{ list: [] }` for a bullet list. Adding a post to the array is all that's needed;
+the filter chips are derived from the categories present.
+
+**Before publishing any post, have the regulatory and statutory references
+checked.** The six drafts are practice commentary grounded in stable structural
+facts about industrial relations in Singapore and Malaysia, but they refer to
+frameworks, obligations and institutions whose detail changes — and the publication
+dates on them are placeholders. Each post carries a footer stating it is general
+commentary and not legal advice; keep that.
 
 ## Malaysia
 

@@ -35,7 +35,8 @@
     anchor:'<circle cx="12" cy="4.5" r="2"/><path d="M12 6.5v14M7 11h10M4 15.5a8 8 0 0 0 16 0"/>',
     crane: '<path d="M4 21h9M6.5 21V6h11M17.5 6l-4 4M17.5 6v3.5M13.5 10v4M11.5 14h4"/>',
     flask: '<path d="M9.5 3h5M10.5 3v6L5 19.5A1.5 1.5 0 0 0 6.3 21h11.4a1.5 1.5 0 0 0 1.3-1.5L13.5 9V3"/><path d="M7.8 15h8.4"/>',
-    leaf:  '<path d="M20 4c0 9-5.5 14-12 14H4c0-9 5.5-14 12-14z"/><path d="M4 20c3-5 7-8 11-9.5"/>'
+    leaf:  '<path d="M20 4c0 9-5.5 14-12 14H4c0-9 5.5-14 12-14z"/><path d="M4 20c3-5 7-8 11-9.5"/>',
+    bank:  '<path d="M3 9.5 12 4l9 5.5"/><path d="M5.5 12v6M10 12v6M14 12v6M18.5 12v6"/><path d="M3 21h18"/>'
   };
 
   function icon(name) {
@@ -222,12 +223,23 @@
   var modalBody = $("#caseModalBody");
   var lastFocused = null;
 
+  function showModal(html, trigger) {
+    if (!modal) return;
+    lastFocused = trigger || document.activeElement;
+    modalBody.innerHTML = html;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    modalBody.scrollTop = 0;
+    modal.querySelector(".modal-panel").scrollTop = 0;
+    var closeBtn = $(".modal-close", modal);
+    if (closeBtn) closeBtn.focus();
+  }
+
   function openCase(id, trigger) {
     var c = (HR.cases || []).filter(function (x) { return x.id === id; })[0];
-    if (!c || !modal) return;
-    lastFocused = trigger || document.activeElement;
+    if (!c) return;
 
-    modalBody.innerHTML =
+    showModal(
       '<p class="modal-sector">' + esc(c.sector) + "</p>" +
       '<h2 class="modal-title" id="caseModalTitle">' + esc(c.headline) + "</h2>" +
       '<p class="modal-scale">' + esc(c.scale) + "</p>" +
@@ -254,12 +266,7 @@
       '<div class="modal-quote">' +
         "<blockquote>" + esc(c.quote.text) + "</blockquote>" +
         "<cite>" + esc(c.quote.role) + "</cite>" +
-      "</div>";
-
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-    var closeBtn = $(".modal-close", modal);
-    if (closeBtn) closeBtn.focus();
+      "</div>", trigger);
   }
 
   function closeCase() {
@@ -286,6 +293,139 @@
     var first = focusables[0], last = focusables[focusables.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  // ==========================================================
+  // Banking & financial services
+  // ==========================================================
+  function renderBanking() {
+    var bank = HR.banking;
+    if (!bank) return;
+
+    var intro = $("#bankIntro");
+    if (intro) intro.textContent = bank.intro;
+
+    var ctx = $("#bankContext");
+    if (ctx) {
+      ctx.innerHTML = bank.context.map(function (c) {
+        return '<div class="context-item reveal">' +
+          "<dt>" + esc(c.label) + "</dt>" +
+          "<dd>" + esc(c.value) + "</dd>" +
+        "</div>";
+      }).join("");
+    }
+
+    var grid = $("#bankUseCases");
+    if (grid) {
+      grid.innerHTML = bank.useCases.map(function (u) {
+        return '<article class="usecase-card reveal" id="uc-' + esc(u.id) + '">' +
+          '<p class="uc-tag">' + esc(u.tag) + "</p>" +
+          '<h4 class="uc-title">' + esc(u.title) + "</h4>" +
+          '<p class="uc-label">The situation</p>' +
+          '<p class="uc-text">' + esc(u.situation) + "</p>" +
+          '<p class="uc-label">What is actually at stake</p>' +
+          '<p class="uc-text uc-stake">' + esc(u.stake) + "</p>" +
+          '<p class="uc-label">What we do</p>' +
+          '<ul class="uc-list">' +
+            u.whatWeDo.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") +
+          "</ul>" +
+        "</article>";
+      }).join("");
+    }
+  }
+
+  // ==========================================================
+  // Insights — filterable notes, opened in the modal reader
+  // ==========================================================
+  function renderInsights() {
+    var ins = HR.insights;
+    var grid = $("#postGrid");
+    if (!ins || !grid) return;
+
+    var intro = $("#insightsIntro");
+    if (intro) intro.textContent = ins.intro;
+
+    var posts = ins.posts;
+    var categories = ["All"].concat(posts.map(function (p) { return p.category; })
+      .filter(function (c, i, arr) { return arr.indexOf(c) === i; }));
+
+    var filters = $("#postFilters");
+    if (filters) {
+      filters.innerHTML = categories.map(function (c, i) {
+        return '<button type="button" class="filter-chip' + (i === 0 ? " is-on" : "") + '"' +
+          ' data-filter="' + esc(c) + '" aria-pressed="' + (i === 0) + '">' + esc(c) + "</button>";
+      }).join("");
+
+      filters.addEventListener("click", function (e) {
+        var chip = e.target.closest("[data-filter]");
+        if (!chip) return;
+        $$(".filter-chip", filters).forEach(function (b) {
+          var on = b === chip;
+          b.classList.toggle("is-on", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+        applyFilter(chip.getAttribute("data-filter"));
+      });
+    }
+
+    grid.innerHTML = posts.map(function (p) {
+      return '<article class="post-card reveal" data-category="' + esc(p.category) + '">' +
+        '<div class="post-meta">' +
+          '<span class="post-cat">' + esc(p.category) + "</span>" +
+          '<span class="post-date">' + esc(p.date) + "</span>" +
+        "</div>" +
+        '<h3 class="post-title">' + esc(p.title) + "</h3>" +
+        '<p class="post-excerpt">' + esc(p.excerpt) + "</p>" +
+        '<div class="post-foot">' +
+          '<button type="button" class="post-read" data-post="' + esc(p.id) + '">Read the note <span aria-hidden="true">&rarr;</span></button>' +
+          '<span class="post-time">' + esc(p.readTime) + "</span>" +
+        "</div>" +
+      "</article>";
+    }).join("");
+
+    function applyFilter(cat) {
+      var shown = 0;
+      $$(".post-card", grid).forEach(function (card) {
+        var match = cat === "All" || card.getAttribute("data-category") === cat;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      var empty = $("#postEmpty");
+      if (empty) empty.hidden = shown > 0;
+    }
+
+    grid.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-post]");
+      if (btn) openPost(btn.getAttribute("data-post"), btn);
+    });
+  }
+
+  function openPost(id, trigger) {
+    var post = ((HR.insights || {}).posts || []).filter(function (p) { return p.id === id; })[0];
+    if (!post) return;
+
+    var bodyHtml = post.body.map(function (block) {
+      if (block.h) return '<h3 class="article-h">' + esc(block.h) + "</h3>";
+      if (block.list) {
+        return '<ul class="article-list">' +
+          block.list.map(function (li) { return "<li>" + esc(li) + "</li>"; }).join("") +
+        "</ul>";
+      }
+      return "<p>" + esc(block.p) + "</p>";
+    }).join("");
+
+    showModal(
+      '<p class="modal-sector">' + esc(post.category) + " · " + esc(post.date) + " · " + esc(post.readTime) + " read</p>" +
+      '<h2 class="modal-title article-title" id="caseModalTitle">' + esc(post.title) + "</h2>" +
+      '<div class="article-body">' + bodyHtml + "</div>" +
+      '<div class="article-takeaway">' +
+        '<p class="uc-label">Takeaway</p>' +
+        "<p>" + esc(post.takeaway) + "</p>" +
+      "</div>" +
+      '<p class="article-note">Practice commentary, written for people who run these situations. It is general in nature and is not legal advice on any particular matter.</p>' +
+      '<div class="diag-cta"><a class="btn btn-primary" href="#contact" data-close-modal>Talk to us about this</a></div>',
+      trigger
+    );
   }
 
   // ==========================================================
@@ -740,6 +880,8 @@
   renderPhases();
   renderCases();
   renderQuotes();
+  renderBanking();
+  renderInsights();
   renderMalaysia();
   renderDiagnostic();
   initCalculator();
