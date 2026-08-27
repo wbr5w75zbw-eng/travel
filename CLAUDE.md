@@ -47,3 +47,36 @@ The original spec (`prompt_travel.md`) was truncated mid-file. **Currency Conver
 ### Featured guides
 
 `renderFeaturedGuides()` in `app.js` hardcodes `["seoul", "tokyo", "bali"]` as the three editor's-pick cities shown in the `#guides` strip. To change featured cities, edit that array.
+
+---
+
+## Second site: `industrial-relations/`
+
+A separate static site in `industrial-relations/` — a marketing site for a
+Malaysian industrial relations consultancy. It shares this repo's constraints
+(vanilla HTML/CSS/JS, no build step, no modules, runs from `file://`) but shares
+no code or styling with the travel site. The two are fully independent; editing
+one never affects the other.
+
+Load order in `industrial-relations/index.html`:
+
+1. `config.local.js` (gitignored, `onerror="this.remove()"`)
+2. `data/firm.js` → `window.IR_FIRM`
+3. `app.js`
+
+**All content lives in `data/firm.js`** — identity, contact, stats, value props,
+services, approach, sectors, team, matters, FAQ, regulatory insights, and the
+enquiry form's dropdown options. `app.js` renders every section from it; there
+is no hardcoded copy in the HTML beyond section headings. To change what the
+site says, edit that one file.
+
+Placeholders are marked `TODO` (and `TODO — VERIFY` for anything asserting the
+current state of Malaysian law). See `industrial-relations/README.md` for the
+edit order.
+
+Enquiry form: always writes to `localStorage` under `ir_enquiries`; additionally
+POSTs to Web3Forms when `window.CONFIG.WEB3FORMS_ACCESS_KEY` is set. Same
+placeholder-detection pattern as the travel site.
+
+Note the GitHub Pages workflow uploads the whole repo, so this site deploys at
+`<pages-url>/industrial-relations/` automatically once merged to `main`.
