@@ -3,271 +3,359 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>旅 Tabi · Travel Explorer — We went, so you know where to go.</title>
-  <meta name="description" content="Curated city guides, travel tools, weather, and trip planning for Asia-Pacific travellers — wabi-sabi edition." />
+  <title>Payrun — Singapore SME Payroll Bureau</title>
+  <meta name="description" content="Run Singapore SME payroll as a service: employees, CPF, SDL, self-help group contributions, itemised payslips and CPF submission schedules for every client company." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+JP:wght@300;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="washi-grain" aria-hidden="true"></div>
-  <div class="washi-edge" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container nav-row">
-      <a href="#home" class="brand" aria-label="Tabi — Travel Explorer home">
-        <span class="brand-mark" aria-hidden="true">旅</span>
-        <span class="brand-name">
-          <span class="brand-latin">Tabi</span>
-          <span class="brand-sub">Travel Explorer · 旅人の手帖</span>
-        </span>
-      </a>
-      <nav class="main-nav" aria-label="Primary">
-        <a href="#home"><span class="nav-num" aria-hidden="true">一</span>Home</a>
-        <a href="#guides"><span class="nav-num" aria-hidden="true">二</span>Guides</a>
-        <a href="#cities"><span class="nav-num" aria-hidden="true">三</span>Cities</a>
-        <a href="#tools"><span class="nav-num" aria-hidden="true">四</span>Tools</a>
-        <a href="#weather"><span class="nav-num" aria-hidden="true">五</span>Weather</a>
-        <a href="#enquiry"><span class="nav-num" aria-hidden="true">六</span>Enquiry</a>
-      </nav>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <a class="brand" href="#" data-nav="dashboard">
+      <span class="brand-mark" aria-hidden="true">₽</span>
+      <span class="brand-text">
+        <span class="brand-name">Payrun</span>
+        <span class="brand-sub">Singapore payroll bureau</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Sections">
+      <button class="nav-item is-active" data-nav="dashboard">
+        <span class="nav-ico" aria-hidden="true">▤</span> Dashboard
+      </button>
+      <button class="nav-item" data-nav="employees">
+        <span class="nav-ico" aria-hidden="true">☰</span> Employees
+        <span class="nav-badge" id="nav-emp-count">0</span>
+      </button>
+      <button class="nav-item" data-nav="run">
+        <span class="nav-ico" aria-hidden="true">▶</span> Run payroll
+      </button>
+      <button class="nav-item" data-nav="payslips">
+        <span class="nav-ico" aria-hidden="true">▣</span> Payslips
+      </button>
+      <button class="nav-item" data-nav="reports">
+        <span class="nav-ico" aria-hidden="true">◫</span> Reports
+      </button>
+      <button class="nav-item" data-nav="settings">
+        <span class="nav-ico" aria-hidden="true">⚙</span> Settings
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="rate-chip">
+        <span class="rate-year" id="rate-year">2026</span>
+        <span class="rate-label">statutory rates loaded</span>
+      </div>
+      <p class="sidebar-note">
+        Figures are computed locally in your browser. Nothing is uploaded.
+      </p>
     </div>
-  </header>
+  </aside>
 
-  <main>
-    <!-- HOME / HERO -->
-    <section id="home" class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-tint" aria-hidden="true"></div>
-      <div class="seigaiha-band" aria-hidden="true"></div>
+  <!-- ============ MAIN ============ -->
+  <div class="main">
 
-      <span class="hero-vertical" aria-hidden="true">第一号・亞細亞太平洋紀行</span>
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <label class="field-inline">
+          <span class="field-inline-label">Client</span>
+          <select id="company-switcher" class="select" aria-label="Active client company"></select>
+        </label>
+        <button class="btn btn-ghost btn-sm" id="btn-add-company">+ New client</button>
+      </div>
+      <div class="topbar-right">
+        <label class="field-inline">
+          <span class="field-inline-label">Period</span>
+          <input type="month" id="period-picker" class="input input-month" aria-label="Payroll period" />
+        </label>
+      </div>
+    </header>
 
-      <div class="container hero-inner">
-        <p class="eyebrow eyebrow-on-dark">
-          <span class="eyebrow-jp">第一号</span> · Issue 01 · Asia-Pacific
-        </p>
-        <h1 class="hero-title">
-          <span class="hero-jp" aria-hidden="true">行ってきた、</span>
-          We went,<br/>
-          so you know<br/>
-          <em>where to go.</em>
-        </h1>
-        <p class="hero-lede">
-          Curated travel guides with real prices, realistic itineraries, airport tips,
-          safety notes, weather insights, and local recommendations — written by
-          travellers who actually went.
-        </p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#guides">Read Latest Guide</a>
-          <a class="btn btn-ghost" href="#enquiry">Send Enquiry</a>
+    <main class="content">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="view is-active" data-view="dashboard">
+        <div class="view-head">
+          <div>
+            <h1 class="view-title" id="dash-company">Dashboard</h1>
+            <p class="view-sub" id="dash-sub">Payroll position for the selected period.</p>
+          </div>
         </div>
 
-        <div class="hanko" aria-hidden="true">
-          <span>旅</span><span>人</span><span>手</span><span>帖</span>
+        <div class="kpi-row" id="kpi-row"></div>
+
+        <div class="grid-2">
+          <section class="panel">
+            <header class="panel-head">
+              <h2 class="panel-title">Compliance calendar</h2>
+              <span class="panel-note" id="compliance-period"></span>
+            </header>
+            <ul class="checklist" id="compliance-list"></ul>
+          </section>
+
+          <section class="panel">
+            <header class="panel-head">
+              <h2 class="panel-title">Cost breakdown</h2>
+              <span class="panel-note">Employer's total outlay</span>
+            </header>
+            <div class="panel-body" id="cost-breakdown"></div>
+          </section>
         </div>
 
-        <article class="featured-card" aria-label="Featured guide">
-          <div class="featured-image">
-            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=900&q=80" alt="Tokyo skyline at dusk" />
+        <section class="panel">
+          <header class="panel-head">
+            <h2 class="panel-title">Payroll history</h2>
+            <span class="panel-note">All finalised and draft runs for this client</span>
+          </header>
+          <div class="table-scroll">
+            <table class="table" id="runs-table">
+              <thead>
+                <tr>
+                  <th>Period</th><th>Status</th><th class="num">Headcount</th>
+                  <th class="num">Gross</th><th class="num">CPF total</th>
+                  <th class="num">Net paid</th><th class="num">Employer cost</th><th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
           </div>
-          <div class="featured-body">
-            <span class="tag">特集 · Featured Guide</span>
-            <h3>Tokyo in 72 hours</h3>
-            <p>Omakase mornings, teamLab afternoons, Shinjuku nights — our editor's full breakdown.</p>
-            <button class="link-cta" data-open-guide="tokyo">Read the guide →</button>
+        </section>
+      </section>
+
+      <!-- ============ EMPLOYEES ============ -->
+      <section class="view" data-view="employees">
+        <div class="view-head">
+          <div>
+            <h1 class="view-title">Employees</h1>
+            <p class="view-sub">Everyone on this client's payroll, with the details CPF and IRAS need.</p>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- GUIDES -->
-    <section id="guides" class="section">
-      <div class="container">
-        <header class="section-head">
-          <div class="section-num"><span class="num-kanji" aria-hidden="true">二</span><span class="num-rule"></span><span class="num-roman">02 · Ni</span></div>
-          <p class="eyebrow"><span class="eyebrow-jp">編集者の選</span> · Editor's Picks</p>
-          <h2>Guides we keep going back to.</h2>
-        </header>
-        <div class="guides-strip" id="guides-strip"></div>
-      </div>
-    </section>
-
-    <!-- CITIES -->
-    <section id="cities" class="section section-alt">
-      <div class="container">
-        <header class="section-head">
-          <div class="section-num"><span class="num-kanji" aria-hidden="true">三</span><span class="num-rule"></span><span class="num-roman">03 · San</span></div>
-          <p class="eyebrow"><span class="eyebrow-jp">十二の街</span> · 12 Destinations</p>
-          <h2>Every city, broken down.</h2>
-          <p class="section-sub">Flight time, daily budget, best season, and a 3-day itinerary for each. Cards open the full editorial guide.</p>
-        </header>
-        <div class="cities-grid" id="cities-grid"></div>
-      </div>
-    </section>
-
-    <!-- TRAVEL TOOLS -->
-    <section id="tools" class="section">
-      <div class="container">
-        <header class="section-head">
-          <div class="section-num"><span class="num-kanji" aria-hidden="true">四</span><span class="num-rule"></span><span class="num-roman">04 · Shi</span></div>
-          <p class="eyebrow"><span class="eyebrow-jp">旅の道具</span> · Travel Tools</p>
-          <h2>Plan smarter, pack lighter.</h2>
-        </header>
-
-        <div class="tools-grid">
-          <!-- Budget Calculator -->
-          <article class="tool-card">
-            <span class="tool-corner" aria-hidden="true">壱</span>
-            <h3>Trip Budget Calculator</h3>
-            <p class="muted">予算 · estimate your total in SGD.</p>
-            <form id="budget-form" class="tool-form">
-              <label>
-                Destination
-                <select name="destination" id="budget-destination" required></select>
-              </label>
-              <label>
-                Travellers
-                <input type="number" name="travellers" min="1" value="2" required />
-              </label>
-              <label>
-                Days
-                <input type="number" name="days" min="1" value="5" required />
-              </label>
-              <label>
-                Daily budget per person (SGD)
-                <input type="number" name="daily" min="0" value="150" required />
-              </label>
-              <button type="submit" class="btn btn-primary btn-sm">Calculate</button>
-            </form>
-            <div class="tool-output" id="budget-output" aria-live="polite"></div>
-          </article>
-
-          <!-- Packing Checklist -->
-          <article class="tool-card">
-            <span class="tool-corner" aria-hidden="true">弐</span>
-            <h3>Packing Checklist</h3>
-            <p class="muted">荷造り · auto-saved as you tick.</p>
-            <div class="checklist" id="packing-list"></div>
-          </article>
-
-          <!-- Itinerary Planner -->
-          <article class="tool-card">
-            <span class="tool-corner" aria-hidden="true">参</span>
-            <h3>Itinerary Planner</h3>
-            <p class="muted">旅程 · build your day by day.</p>
-            <form id="itinerary-form" class="tool-form">
-              <label>
-                Day
-                <input type="text" name="day" placeholder="e.g. Day 1" required />
-              </label>
-              <label>
-                Time
-                <input type="time" name="time" required />
-              </label>
-              <label>
-                Activity
-                <input type="text" name="activity" placeholder="e.g. Senso-ji at dawn" required />
-              </label>
-              <label>
-                Notes
-                <input type="text" name="notes" placeholder="Optional" />
-              </label>
-              <button type="submit" class="btn btn-primary btn-sm">Add to itinerary</button>
-            </form>
-            <ul class="itinerary-list" id="itinerary-list"></ul>
-          </article>
+          <div class="view-actions">
+            <button class="btn btn-ghost" id="btn-export-employees">Export CSV</button>
+            <button class="btn btn-primary" id="btn-add-employee">+ Add employee</button>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- WEATHER -->
-    <section id="weather" class="section section-alt">
-      <div class="container">
-        <header class="section-head">
-          <div class="section-num"><span class="num-kanji" aria-hidden="true">五</span><span class="num-rule"></span><span class="num-roman">05 · Go</span></div>
-          <p class="eyebrow"><span class="eyebrow-jp">空模様</span> · Weather</p>
-          <h2>Check before you fly.</h2>
-        </header>
-        <form id="weather-form" class="weather-form">
-          <input type="text" id="weather-city" placeholder="Enter a city — e.g. Tokyo, 東京" required />
-          <button type="submit" class="btn btn-primary">Check Weather</button>
-        </form>
-        <div class="weather-result" id="weather-result" aria-live="polite"></div>
-      </div>
-    </section>
+        <div class="table-scroll">
+          <table class="table table-hover" id="employees-table">
+            <thead>
+              <tr>
+                <th>Name</th><th>Designation</th><th>Status</th>
+                <th>CPF band</th><th class="num">Basic</th>
+                <th class="num">Allowances</th><th>SHG</th><th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="empty" id="employees-empty" hidden>
+          <p class="empty-title">No employees yet</p>
+          <p class="empty-body">Add the first employee, or load the sample client to see how a run works.</p>
+          <button class="btn btn-primary" id="btn-empty-add">+ Add employee</button>
+        </div>
+      </section>
 
-    <!-- ENQUIRY -->
-    <section id="enquiry" class="section">
-      <div class="container narrow">
-        <header class="section-head">
-          <div class="section-num"><span class="num-kanji" aria-hidden="true">六</span><span class="num-rule"></span><span class="num-roman">06 · Roku</span></div>
-          <p class="eyebrow"><span class="eyebrow-jp">お問合せ</span> · Plan a Trip</p>
-          <h2>Send us an enquiry.</h2>
-          <p class="section-sub">Tell us where you want to go — we'll come back with a curated plan within 24 hours.</p>
-        </header>
-
-        <form id="enquiry-form" class="enquiry-form" novalidate>
-          <div class="grid-2">
-            <label>
-              Full Name *
-              <input type="text" name="name" required />
-              <span class="err" data-err="name"></span>
-            </label>
-            <label>
-              Email *
-              <input type="email" name="email" required />
-              <span class="err" data-err="email"></span>
-            </label>
-            <label>
-              Phone
-              <input type="tel" name="phone" />
-            </label>
-            <label>
-              Destination of Interest *
-              <input type="text" name="destination" required />
-              <span class="err" data-err="destination"></span>
-            </label>
-            <label>
-              Travel Date *
-              <input type="date" name="date" required />
-              <span class="err" data-err="date"></span>
-            </label>
-            <label>
-              Number of Travellers
-              <input type="number" name="travellers" min="1" value="2" />
-            </label>
+      <!-- ============ RUN PAYROLL ============ -->
+      <section class="view" data-view="run">
+        <div class="view-head">
+          <div>
+            <h1 class="view-title">Run payroll</h1>
+            <p class="view-sub" id="run-sub">Enter variable pay for the period. Statutory figures update as you type.</p>
           </div>
-          <label class="full">
-            Message
-            <textarea name="message" rows="4" placeholder="Anything we should know?"></textarea>
-          </label>
-          <button type="submit" class="btn btn-primary">Submit Enquiry</button>
-          <div id="enquiry-success" class="success" role="status"></div>
-        </form>
-      </div>
-    </section>
-  </main>
+          <div class="view-actions" id="run-actions"></div>
+        </div>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span class="footer-mark" aria-hidden="true">旅</span>
-      <p>© <span id="year"></span> Tabi · Travel Explorer — 行ってきた、だから知っている。<br/>
-        <span class="footer-en">We went, so you know where to go.</span></p>
-    </div>
-  </footer>
+        <div class="banner banner-locked" id="run-locked-banner" hidden>
+          <strong>This run is finalised.</strong>
+          <span>Figures are locked. Reopen it to make corrections.</span>
+        </div>
 
-  <!-- GUIDE MODAL -->
-  <div id="guide-modal" class="modal" hidden>
-    <div class="modal-overlay" data-close-modal></div>
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" data-close-modal aria-label="Close">×</button>
-      <div class="modal-body" id="modal-body"></div>
-    </div>
+        <div class="table-scroll">
+          <table class="table table-run" id="run-table">
+            <thead>
+              <tr>
+                <th class="sticky-col">Employee</th>
+                <th class="num">Basic</th>
+                <th class="num in">OT hrs</th>
+                <th class="num in">Bonus / AW</th>
+                <th class="num in">No-pay days</th>
+                <th class="num in">Ad-hoc allow.</th>
+                <th class="num in">Other deduct.</th>
+                <th class="num">Gross</th>
+                <th class="num">CPF (empe)</th>
+                <th class="num">SHG</th>
+                <th class="num">Net pay</th>
+                <th class="num">CPF (empr)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot id="run-foot"></tfoot>
+          </table>
+        </div>
+        <div class="empty" id="run-empty" hidden>
+          <p class="empty-title">Nobody to pay</p>
+          <p class="empty-body">Add employees to this client before running payroll.</p>
+        </div>
+      </section>
+
+      <!-- ============ PAYSLIPS ============ -->
+      <section class="view" data-view="payslips">
+        <div class="view-head">
+          <div>
+            <h1 class="view-title">Payslips</h1>
+            <p class="view-sub">Itemised payslips carrying every field the Employment Act requires.</p>
+          </div>
+          <div class="view-actions">
+            <button class="btn btn-ghost" id="btn-print-all">Print all payslips</button>
+          </div>
+        </div>
+        <div class="payslip-stack" id="payslip-stack"></div>
+        <div class="empty" id="payslips-empty" hidden>
+          <p class="empty-title">No payslips for this period</p>
+          <p class="empty-body">Run payroll for <span id="payslips-empty-period"></span> first.</p>
+        </div>
+      </section>
+
+      <!-- ============ REPORTS ============ -->
+      <section class="view" data-view="reports">
+        <div class="view-head">
+          <div>
+            <h1 class="view-title">Reports</h1>
+            <p class="view-sub">What you hand to CPF Board, the bank, and the bookkeeper.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" id="report-tabs">
+          <button class="tab is-active" data-report="cpf" role="tab">CPF submission</button>
+          <button class="tab" data-report="bank" role="tab">Bank transfer</button>
+          <button class="tab" data-report="journal" role="tab">Payroll journal</button>
+          <button class="tab" data-report="ir8a" role="tab">Annual (IR8A)</button>
+        </div>
+
+        <section class="panel">
+          <header class="panel-head">
+            <h2 class="panel-title" id="report-title">CPF submission schedule</h2>
+            <div class="panel-actions">
+              <span class="panel-note" id="report-note"></span>
+              <button class="btn btn-ghost btn-sm" id="btn-export-report">Export CSV</button>
+            </div>
+          </header>
+          <div class="table-scroll" id="report-body"></div>
+        </section>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section class="view" data-view="settings">
+        <div class="view-head">
+          <div>
+            <h1 class="view-title">Settings</h1>
+            <p class="view-sub">Client particulars, statutory rates in force, and your local data.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <section class="panel">
+            <header class="panel-head"><h2 class="panel-title">Client particulars</h2></header>
+            <div class="panel-body">
+              <form id="company-form" class="form-grid">
+                <label class="field"><span class="field-label">Company name</span>
+                  <input class="input" name="name" required /></label>
+                <label class="field"><span class="field-label">UEN</span>
+                  <input class="input" name="uen" placeholder="202512345A" /></label>
+                <label class="field"><span class="field-label">CPF Submission No. (CSN)</span>
+                  <input class="input" name="csn" placeholder="202512345A-PTE-01" /></label>
+                <label class="field"><span class="field-label">Pay day (day of month)</span>
+                  <input class="input" name="payDay" type="number" min="1" max="31" value="25" /></label>
+                <label class="field field-wide"><span class="field-label">Registered address</span>
+                  <input class="input" name="address" /></label>
+                <div class="form-actions field-wide">
+                  <button type="button" class="btn btn-danger-ghost" id="btn-delete-company">Delete client</button>
+                  <button type="submit" class="btn btn-primary">Save particulars</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section class="panel">
+            <header class="panel-head"><h2 class="panel-title">Your data</h2></header>
+            <div class="panel-body">
+              <p class="prose">
+                Every client, employee and payroll run lives in this browser's
+                <code>localStorage</code>. There is no server. Clearing site data,
+                or opening the site in a different browser, means starting fresh —
+                so export a backup before you do either.
+              </p>
+              <div class="btn-row">
+                <button class="btn btn-ghost" id="btn-export-data">Export backup (JSON)</button>
+                <button class="btn btn-ghost" id="btn-import-data">Import backup</button>
+                <button class="btn btn-ghost" id="btn-load-sample">Load sample client</button>
+                <button class="btn btn-danger-ghost" id="btn-reset-data">Erase everything</button>
+              </div>
+              <input type="file" id="import-file" accept="application/json" hidden />
+            </div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <header class="panel-head">
+            <h2 class="panel-title">Statutory rates in force</h2>
+            <span class="panel-note">Calendar year <span id="rates-year">2026</span></span>
+          </header>
+          <div class="panel-body">
+            <div class="banner banner-warn">
+              <strong>Verify before you file.</strong>
+              <span>
+                CPF rates, wage ceilings and self-help group bands change most years.
+                These tables are set in <code>data/sg-rates.js</code> — check them
+                against CPF Board and IRAS before running a live payroll.
+              </span>
+            </div>
+            <div class="table-scroll">
+              <table class="table" id="rates-table">
+                <thead>
+                  <tr>
+                    <th>Age band</th>
+                    <th class="num">Employer</th><th class="num">Employee</th><th class="num">Total</th>
+                    <th class="num">PR yr 1 (er/ee)</th><th class="num">PR yr 2 (er/ee)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="rate-facts" id="rate-facts"></div>
+          </div>
+        </section>
+      </section>
+
+    </main>
   </div>
+</div>
 
-  <script src="data/cities.js"></script>
-  <script src="config.local.js" onerror="this.remove()"></script>
-  <script src="app.js"></script>
+<!-- ============ MODAL SHELL ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <header class="modal-head">
+      <h2 class="modal-title" id="modal-title"></h2>
+      <button class="modal-close" data-close="1" aria-label="Close">×</button>
+    </header>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" hidden></div>
+
+<!-- Print target for payslips -->
+<div class="print-area" id="print-area" aria-hidden="true"></div>
+
+<script src="data/sg-rates.js"></script>
+<script src="payroll.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
